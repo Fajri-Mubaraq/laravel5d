@@ -4,9 +4,7 @@
 
 @section('breadcrumb')
     <div class="row">
-        <div class="col-sm-6">
-            <h1 class="mb-0 fs-3">Pembayaran</h1>
-        </div>
+        <div class="col-sm-6"><h1 class="mb-0 fs-3">Pembayaran</h1></div>
         <div class="col-sm-6">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb float-sm-end">
@@ -21,30 +19,39 @@
 @section('content')
     <div class="card shadow-sm">
         <div class="card-header">
-            <form method="GET" action="{{ route('pembayaran.index') }}" class="row g-2 align-items-center">
-                <div class="col-6 col-md-3">
-                    <select name="metode" class="form-select form-select-sm">
-                        <option value="">Semua Metode</option>
-                        <option value="tunai" @selected($metode === 'tunai')>Tunai</option>
-                        <option value="transfer" @selected($metode === 'transfer')>Transfer Bank</option>
-                        <option value="qris" @selected($metode === 'qris')>QRIS</option>
-                    </select>
+            <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-9">
+                    <form method="GET" action="{{ route('pembayaran.index') }}" class="row g-2 align-items-center">
+                        <div class="col-6 col-md-4">
+                            <select name="metode" class="form-select form-select-sm">
+                                <option value="">Semua Metode</option>
+                                <option value="tunai" @selected($metode === 'tunai')>Tunai</option>
+                                <option value="transfer" @selected($metode === 'transfer')>Transfer Bank</option>
+                                <option value="qris" @selected($metode === 'qris')>QRIS</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <select name="status" class="form-select form-select-sm">
+                                <option value="">Semua Status</option>
+                                <option value="menunggu" @selected($status === 'menunggu')>Menunggu</option>
+                                <option value="terverifikasi" @selected($status === 'terverifikasi')>Terverifikasi</option>
+                                <option value="ditolak" @selected($status === 'ditolak')>Ditolak</option>
+                            </select>
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-funnel me-1"></i>Filter</button>
+                            @if ($metode || $status)
+                                <a href="{{ route('pembayaran.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                            @endif
+                        </div>
+                    </form>
                 </div>
-                <div class="col-6 col-md-3">
-                    <select name="status" class="form-select form-select-sm">
-                        <option value="">Semua Status</option>
-                        <option value="menunggu" @selected($status === 'menunggu')>Menunggu</option>
-                        <option value="terverifikasi" @selected($status === 'terverifikasi')>Terverifikasi</option>
-                        <option value="ditolak" @selected($status === 'ditolak')>Ditolak</option>
-                    </select>
+                <div class="col-12 col-md-3 text-md-end">
+                    <a href="{{ route('pembayaran.create') }}" class="btn btn-sm btn-success">
+                        <i class="bi bi-plus-circle me-1"></i>Catat Pembayaran
+                    </a>
                 </div>
-                <div class="col-auto">
-                    <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-funnel me-1"></i>Filter</button>
-                    @if ($metode || $status)
-                        <a href="{{ route('pembayaran.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
-                    @endif
-                </div>
-            </form>
+            </div>
         </div>
         <div class="card-body table-responsive p-0">
             <table class="table table-bordered table-hover mb-0">
@@ -56,6 +63,7 @@
                         <th>Metode</th>
                         <th class="text-end">Jumlah</th>
                         <th>Status</th>
+                        <th class="text-end" style="width: 160px">Opsi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -75,10 +83,35 @@
                                     {{ \App\Support\LaundryFormat::statusVerifikasiLabel($bayar->status_verifikasi) }}
                                 </span>
                             </td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    @if ($bayar->status_verifikasi === 'menunggu')
+                                        <form action="{{ route('pembayaran.verifikasi', $bayar) }}" method="POST" class="d-inline">
+                                            @csrf @method('PATCH')
+                                            <input type="hidden" name="status_verifikasi" value="terverifikasi">
+                                            <button type="submit" class="btn btn-outline-success" title="Verifikasi"><i class="bi bi-check-lg"></i></button>
+                                        </form>
+                                        <form action="{{ route('pembayaran.verifikasi', $bayar) }}" method="POST" class="d-inline">
+                                            @csrf @method('PATCH')
+                                            <input type="hidden" name="status_verifikasi" value="ditolak">
+                                            <button type="submit" class="btn btn-outline-warning" title="Tolak"><i class="bi bi-x-lg"></i></button>
+                                        </form>
+                                    @endif
+                                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                                        data-bs-target="#hapus-bayar-{{ $bayar->id }}" title="Hapus">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                                @include('partials.delete-modal', [
+                                    'modalId' => 'hapus-bayar-' . $bayar->id,
+                                    'label' => 'pembayaran ' . $bayar->transaksi->kode_nota,
+                                    'action' => route('pembayaran.destroy', $bayar),
+                                ])
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center text-secondary py-4">Belum ada data pembayaran.</td>
+                            <td colspan="7" class="text-center text-secondary py-4">Belum ada data pembayaran.</td>
                         </tr>
                     @endforelse
                 </tbody>

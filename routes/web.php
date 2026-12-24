@@ -16,16 +16,19 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [DashboardController::class, 'index']);
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-Route::get('/kategori', [KategoriLayananController::class, 'index'])->name('kategori.index');
-Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.index');
-Route::get('/layanan/{layanan}', [LayananController::class, 'show'])->name('layanan.show');
-Route::get('/pewangi', [PewangiController::class, 'index'])->name('pewangi.index');
-Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan.index');
-Route::get('/pelanggan/{pelanggan}', [PelangganController::class, 'show'])->name('pelanggan.show');
-Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
-Route::get('/transaksi/{transaksi}', [TransaksiController::class, 'show'])->name('transaksi.show');
-Route::get('/pembayaran', [PembayaranController::class, 'index'])->name('pembayaran.index');
-Route::get('/pengantaran', [PengantaranController::class, 'index'])->name('pengantaran.index');
+Route::resource('kategori', KategoriLayananController::class)->except('show');
+Route::resource('layanan', LayananController::class);
+Route::resource('pewangi', PewangiController::class)->except('show');
+Route::resource('pelanggan', PelangganController::class);
+
+Route::resource('transaksi', TransaksiController::class);
+Route::patch('/transaksi/{transaksi}/status', [TransaksiController::class, 'updateStatus'])->name('transaksi.status');
+
+Route::resource('pembayaran', PembayaranController::class)->only(['index', 'create', 'store', 'destroy']);
+Route::patch('/pembayaran/{pembayaran}/verifikasi', [PembayaranController::class, 'verifikasi'])->name('pembayaran.verifikasi');
+
+Route::resource('pengantaran', PengantaranController::class)->except('show');
+Route::patch('/pengantaran/{pengantaran}/status', [PengantaranController::class, 'updateStatus'])->name('pengantaran.status');
 
 // Rute materi praktikum dari repo utama
 Route::view('/tables', 'tables')->name('tables');

@@ -4,9 +4,7 @@
 
 @section('breadcrumb')
     <div class="row">
-        <div class="col-sm-6">
-            <h1 class="mb-0 fs-3">Antar-Jemput</h1>
-        </div>
+        <div class="col-sm-6"><h1 class="mb-0 fs-3">Antar-Jemput</h1></div>
         <div class="col-sm-6">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb float-sm-end">
@@ -21,31 +19,40 @@
 @section('content')
     <div class="card shadow-sm">
         <div class="card-header">
-            <form method="GET" action="{{ route('pengantaran.index') }}" class="row g-2 align-items-center">
-                <div class="col-6 col-md-3">
-                    <select name="jenis" class="form-select form-select-sm">
-                        <option value="">Semua Jenis</option>
-                        <option value="jemput" @selected($jenis === 'jemput')>Jemput</option>
-                        <option value="antar" @selected($jenis === 'antar')>Antar</option>
-                        <option value="jemput_antar" @selected($jenis === 'jemput_antar')>Jemput & Antar</option>
-                    </select>
+            <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-9">
+                    <form method="GET" action="{{ route('pengantaran.index') }}" class="row g-2 align-items-center">
+                        <div class="col-6 col-md-4">
+                            <select name="jenis" class="form-select form-select-sm">
+                                <option value="">Semua Jenis</option>
+                                <option value="jemput" @selected($jenis === 'jemput')>Jemput</option>
+                                <option value="antar" @selected($jenis === 'antar')>Antar</option>
+                                <option value="jemput_antar" @selected($jenis === 'jemput_antar')>Jemput & Antar</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <select name="status" class="form-select form-select-sm">
+                                <option value="">Semua Status</option>
+                                <option value="dijadwalkan" @selected($status === 'dijadwalkan')>Dijadwalkan</option>
+                                <option value="dalam_perjalanan" @selected($status === 'dalam_perjalanan')>Dalam Perjalanan</option>
+                                <option value="selesai" @selected($status === 'selesai')>Selesai</option>
+                                <option value="dibatalkan" @selected($status === 'dibatalkan')>Dibatalkan</option>
+                            </select>
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-funnel me-1"></i>Filter</button>
+                            @if ($jenis || $status)
+                                <a href="{{ route('pengantaran.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                            @endif
+                        </div>
+                    </form>
                 </div>
-                <div class="col-6 col-md-3">
-                    <select name="status" class="form-select form-select-sm">
-                        <option value="">Semua Status</option>
-                        <option value="dijadwalkan" @selected($status === 'dijadwalkan')>Dijadwalkan</option>
-                        <option value="dalam_perjalanan" @selected($status === 'dalam_perjalanan')>Dalam Perjalanan</option>
-                        <option value="selesai" @selected($status === 'selesai')>Selesai</option>
-                        <option value="dibatalkan" @selected($status === 'dibatalkan')>Dibatalkan</option>
-                    </select>
+                <div class="col-12 col-md-3 text-md-end">
+                    <a href="{{ route('pengantaran.create') }}" class="btn btn-sm btn-success">
+                        <i class="bi bi-plus-circle me-1"></i>Tambah Jadwal
+                    </a>
                 </div>
-                <div class="col-auto">
-                    <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-funnel me-1"></i>Filter</button>
-                    @if ($jenis || $status)
-                        <a href="{{ route('pengantaran.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
-                    @endif
-                </div>
-            </form>
+            </div>
         </div>
         <div class="card-body table-responsive p-0">
             <table class="table table-bordered table-hover mb-0">
@@ -58,6 +65,7 @@
                         <th>Kurir</th>
                         <th class="text-end">Biaya</th>
                         <th>Status</th>
+                        <th class="text-end" style="width: 120px">Opsi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -81,10 +89,26 @@
                                     {{ \App\Support\LaundryFormat::statusAntarLabel($antar->status) }}
                                 </span>
                             </td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ route('pengantaran.edit', $antar) }}" class="btn btn-outline-secondary" title="Ubah">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                                        data-bs-target="#hapus-antar-{{ $antar->id }}" title="Hapus">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                                @include('partials.delete-modal', [
+                                    'modalId' => 'hapus-antar-' . $antar->id,
+                                    'label' => 'jadwal ' . $antar->transaksi->kode_nota,
+                                    'action' => route('pengantaran.destroy', $antar),
+                                ])
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center text-secondary py-4">Belum ada jadwal antar-jemput.</td>
+                            <td colspan="8" class="text-center text-secondary py-4">Belum ada jadwal antar-jemput.</td>
                         </tr>
                     @endforelse
                 </tbody>

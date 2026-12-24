@@ -4,9 +4,7 @@
 
 @section('breadcrumb')
     <div class="row">
-        <div class="col-sm-6">
-            <h1 class="mb-0 fs-3">Pewangi Laundry</h1>
-        </div>
+        <div class="col-sm-6"><h1 class="mb-0 fs-3">Pewangi Laundry</h1></div>
         <div class="col-sm-6">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb float-sm-end">
@@ -21,17 +19,26 @@
 @section('content')
     <div class="card shadow-sm">
         <div class="card-header">
-            <form method="GET" action="{{ route('pewangi.index') }}" class="row g-2 align-items-center">
-                <div class="col-12 col-md-5">
-                    <input type="text" name="q" value="{{ $search }}" class="form-control form-control-sm" placeholder="Cari nama atau aroma pewangi...">
+            <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-8">
+                    <form method="GET" action="{{ route('pewangi.index') }}" class="row g-2 align-items-center">
+                        <div class="col-8 col-md-6">
+                            <input type="text" name="q" value="{{ $search }}" class="form-control form-control-sm" placeholder="Cari nama atau aroma pewangi...">
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-search me-1"></i>Cari</button>
+                            @if ($search !== '')
+                                <a href="{{ route('pewangi.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                            @endif
+                        </div>
+                    </form>
                 </div>
-                <div class="col-auto">
-                    <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-search me-1"></i>Cari</button>
-                    @if ($search !== '')
-                        <a href="{{ route('pewangi.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
-                    @endif
+                <div class="col-12 col-md-4 text-md-end">
+                    <a href="{{ route('pewangi.create') }}" class="btn btn-sm btn-success">
+                        <i class="bi bi-plus-circle me-1"></i>Tambah Data
+                    </a>
                 </div>
-            </form>
+            </div>
         </div>
         <div class="card-body table-responsive p-0">
             <table class="table table-bordered table-hover mb-0">
@@ -43,6 +50,7 @@
                         <th class="text-end">Biaya Tambahan</th>
                         <th class="text-center">Layanan</th>
                         <th>Status</th>
+                        <th class="text-end" style="width: 120px">Opsi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -58,10 +66,26 @@
                                     {{ $pewangi->is_aktif ? 'Aktif' : 'Nonaktif' }}
                                 </span>
                             </td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ route('pewangi.edit', $pewangi) }}" class="btn btn-outline-secondary" title="Ubah">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                                        data-bs-target="#hapus-pewangi-{{ $pewangi->id }}" title="Hapus">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                                @include('partials.delete-modal', [
+                                    'modalId' => 'hapus-pewangi-' . $pewangi->id,
+                                    'label' => $pewangi->nama,
+                                    'action' => route('pewangi.destroy', $pewangi),
+                                ])
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center text-secondary py-4">Belum ada data pewangi.</td>
+                            <td colspan="7" class="text-center text-secondary py-4">Belum ada data pewangi.</td>
                         </tr>
                     @endforelse
                 </tbody>

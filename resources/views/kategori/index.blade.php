@@ -4,9 +4,7 @@
 
 @section('breadcrumb')
     <div class="row">
-        <div class="col-sm-6">
-            <h1 class="mb-0 fs-3">Kategori Layanan</h1>
-        </div>
+        <div class="col-sm-6"><h1 class="mb-0 fs-3">Kategori Layanan</h1></div>
         <div class="col-sm-6">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb float-sm-end">
@@ -21,17 +19,26 @@
 @section('content')
     <div class="card shadow-sm">
         <div class="card-header">
-            <form method="GET" action="{{ route('kategori.index') }}" class="row g-2 align-items-center">
-                <div class="col-12 col-md-5">
-                    <input type="text" name="q" value="{{ $search }}" class="form-control form-control-sm" placeholder="Cari nama kategori...">
+            <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-8">
+                    <form method="GET" action="{{ route('kategori.index') }}" class="row g-2 align-items-center">
+                        <div class="col-8 col-md-6">
+                            <input type="text" name="q" value="{{ $search }}" class="form-control form-control-sm" placeholder="Cari nama kategori...">
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-search me-1"></i>Cari</button>
+                            @if ($search !== '')
+                                <a href="{{ route('kategori.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                            @endif
+                        </div>
+                    </form>
                 </div>
-                <div class="col-auto">
-                    <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-search me-1"></i>Cari</button>
-                    @if ($search !== '')
-                        <a href="{{ route('kategori.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
-                    @endif
+                <div class="col-12 col-md-4 text-md-end">
+                    <a href="{{ route('kategori.create') }}" class="btn btn-sm btn-success">
+                        <i class="bi bi-plus-circle me-1"></i>Tambah Data
+                    </a>
                 </div>
-            </form>
+            </div>
         </div>
         <div class="card-body table-responsive p-0">
             <table class="table table-bordered table-hover mb-0">
@@ -41,7 +48,8 @@
                         <th>Nama Kategori</th>
                         <th>Slug</th>
                         <th>Deskripsi</th>
-                        <th class="text-center">Jumlah Layanan</th>
+                        <th class="text-center">Layanan</th>
+                        <th class="text-end" style="width: 120px">Opsi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -52,10 +60,26 @@
                             <td><code>{{ $kategori->slug }}</code></td>
                             <td>{{ $kategori->deskripsi ?? '-' }}</td>
                             <td class="text-center"><span class="badge text-bg-info">{{ $kategori->layanans_count }}</span></td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ route('kategori.edit', $kategori) }}" class="btn btn-outline-secondary" title="Ubah">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                                        data-bs-target="#hapus-kategori-{{ $kategori->id }}" title="Hapus">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                                @include('partials.delete-modal', [
+                                    'modalId' => 'hapus-kategori-' . $kategori->id,
+                                    'label' => $kategori->nama,
+                                    'action' => route('kategori.destroy', $kategori),
+                                ])
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center text-secondary py-4">Belum ada kategori layanan.</td>
+                            <td colspan="6" class="text-center text-secondary py-4">Belum ada kategori layanan.</td>
                         </tr>
                     @endforelse
                 </tbody>

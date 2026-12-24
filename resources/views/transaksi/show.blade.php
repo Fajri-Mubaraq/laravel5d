@@ -4,9 +4,7 @@
 
 @section('breadcrumb')
     <div class="row">
-        <div class="col-sm-6">
-            <h1 class="mb-0 fs-3">Nota {{ $transaksi->kode_nota }}</h1>
-        </div>
+        <div class="col-sm-6"><h1 class="mb-0 fs-3">Nota {{ $transaksi->kode_nota }}</h1></div>
         <div class="col-sm-6">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb float-sm-end">
@@ -22,11 +20,16 @@
     <div class="row g-3">
         <div class="col-12 col-lg-8">
             <div class="card shadow-sm mb-3">
-                <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <h3 class="card-title mb-0">Rincian Item Cucian</h3>
-                    <span class="badge {{ \App\Support\LaundryFormat::statusTransaksiBadge($transaksi->status) }} fs-6">
-                        {{ \App\Support\LaundryFormat::statusTransaksiLabel($transaksi->status) }}
-                    </span>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge {{ \App\Support\LaundryFormat::statusTransaksiBadge($transaksi->status) }} fs-6">
+                            {{ \App\Support\LaundryFormat::statusTransaksiLabel($transaksi->status) }}
+                        </span>
+                        <a href="{{ route('transaksi.edit', $transaksi) }}" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-pencil me-1"></i>Ubah
+                        </a>
+                    </div>
                 </div>
                 <div class="card-body p-0 table-responsive">
                     <table class="table table-bordered mb-0">
@@ -82,8 +85,13 @@
             </div>
 
             <div class="card shadow-sm">
-                <div class="card-header">
+                <div class="card-header d-flex justify-content-between align-items-center">
                     <h3 class="card-title mb-0">Riwayat Pembayaran</h3>
+                    @if ($transaksi->sisaTagihan() > 0 && $transaksi->status !== 'dibatalkan')
+                        <a href="{{ route('pembayaran.create', ['transaksi_id' => $transaksi->id]) }}" class="btn btn-sm btn-success">
+                            <i class="bi bi-cash-coin me-1"></i>Catat Pembayaran
+                        </a>
+                    @endif
                 </div>
                 <div class="card-body p-0 table-responsive">
                     <table class="table table-hover mb-0">
@@ -92,13 +100,14 @@
                                 <th>Tanggal</th>
                                 <th>Metode</th>
                                 <th>Status</th>
-                                <th>Catatan</th>
+                                <th>Bukti</th>
                                 <th class="text-end">Jumlah</th>
+                                <th class="text-end">Opsi</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse ($transaksi->pembayarans as $bayar)
-                                <tr>
+                                <tr class="align-middle">
                                     <td>{{ \App\Support\LaundryFormat::tanggal($bayar->tgl_bayar) }}</td>
                                     <td>{{ \App\Support\LaundryFormat::metodeLabel($bayar->metode) }}</td>
                                     <td>
@@ -106,12 +115,32 @@
                                             {{ \App\Support\LaundryFormat::statusVerifikasiLabel($bayar->status_verifikasi) }}
                                         </span>
                                     </td>
-                                    <td>{{ $bayar->catatan ?? '-' }}</td>
+                                    <td>
+                                        @if ($bayar->bukti_bayar)
+                                            <a href="{{ asset('storage/' . $bayar->bukti_bayar) }}" target="_blank" class="small">Lihat Bukti</a>
+                                        @else
+                                            <span class="text-secondary small">-</span>
+                                        @endif
+                                    </td>
                                     <td class="text-end">{{ \App\Support\LaundryFormat::rupiah($bayar->jumlah_bayar) }}</td>
+                                    <td class="text-end">
+                                        @if ($bayar->status_verifikasi === 'menunggu')
+                                            <form action="{{ route('pembayaran.verifikasi', $bayar) }}" method="POST" class="d-inline">
+                                                @csrf @method('PATCH')
+                                                <input type="hidden" name="status_verifikasi" value="terverifikasi">
+                                                <button type="submit" class="btn btn-sm btn-outline-success" title="Verifikasi"><i class="bi bi-check-lg"></i></button>
+                                            </form>
+                                            <form action="{{ route('pembayaran.verifikasi', $bayar) }}" method="POST" class="d-inline">
+                                                @csrf @method('PATCH')
+                                                <input type="hidden" name="status_verifikasi" value="ditolak">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Tolak"><i class="bi bi-x-lg"></i></button>
+                                            </form>
+                                        @endif
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="text-center text-secondary py-3">Belum ada pembayaran tercatat.</td>
+                                    <td colspan="6" class="text-center text-secondary py-3">Belum ada pembayaran tercatat.</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -119,12 +148,14 @@
                             <tr>
                                 <th colspan="4" class="text-end">Total Terverifikasi</th>
                                 <td class="text-end text-success fw-semibold">{{ \App\Support\LaundryFormat::rupiah($transaksi->totalTerbayar()) }}</td>
+                                <td></td>
                             </tr>
                             <tr>
                                 <th colspan="4" class="text-end">Sisa Tagihan</th>
                                 <td class="text-end fw-semibold {{ $transaksi->sisaTagihan() > 0 ? 'text-danger' : 'text-success' }}">
                                     {{ \App\Support\LaundryFormat::rupiah($transaksi->sisaTagihan()) }}
                                 </td>
+                                <td></td>
                             </tr>
                         </tfoot>
                     </table>
@@ -134,9 +165,25 @@
 
         <div class="col-12 col-lg-4">
             <div class="card shadow-sm mb-3">
-                <div class="card-header">
-                    <h3 class="card-title mb-0">Informasi Nota</h3>
+                <div class="card-header"><h3 class="card-title mb-0">Ubah Status Cucian</h3></div>
+                <div class="card-body">
+                    <form action="{{ route('transaksi.status', $transaksi) }}" method="POST" class="d-flex gap-2">
+                        @csrf
+                        @method('PATCH')
+                        <select name="status" class="form-select form-select-sm">
+                            @foreach (\App\Models\Transaksi::STATUS_LIST as $item)
+                                <option value="{{ $item }}" @selected($transaksi->status === $item)>
+                                    {{ \App\Support\LaundryFormat::statusTransaksiLabel($item) }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
+                    </form>
                 </div>
+            </div>
+
+            <div class="card shadow-sm mb-3">
+                <div class="card-header"><h3 class="card-title mb-0">Informasi Nota</h3></div>
                 <div class="card-body">
                     <dl class="row mb-0">
                         <dt class="col-5">Pelanggan</dt>
@@ -167,12 +214,15 @@
             </div>
 
             <div class="card shadow-sm">
-                <div class="card-header">
+                <div class="card-header d-flex justify-content-between align-items-center">
                     <h3 class="card-title mb-0">Layanan Antar-Jemput</h3>
+                    @if (! $transaksi->pengantaran)
+                        <a href="{{ route('pengantaran.create', ['transaksi_id' => $transaksi->id]) }}" class="btn btn-sm btn-outline-primary">Tambah</a>
+                    @endif
                 </div>
                 <div class="card-body">
                     @if ($transaksi->pengantaran)
-                        <dl class="row mb-0">
+                        <dl class="row mb-2">
                             <dt class="col-5">Jenis</dt>
                             <dd class="col-7">{{ \App\Support\LaundryFormat::jenisAntarLabel($transaksi->pengantaran->jenis) }}</dd>
                             <dt class="col-5">Jadwal</dt>
@@ -188,6 +238,7 @@
                             <dt class="col-5">Alamat</dt>
                             <dd class="col-7 mb-0">{{ $transaksi->pengantaran->alamat_tujuan }}</dd>
                         </dl>
+                        <a href="{{ route('pengantaran.edit', $transaksi->pengantaran) }}" class="btn btn-sm btn-outline-secondary w-100">Ubah Jadwal</a>
                     @else
                         <p class="text-secondary mb-0">Pelanggan mengambil langsung di outlet.</p>
                     @endif

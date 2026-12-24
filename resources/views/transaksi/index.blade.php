@@ -4,9 +4,7 @@
 
 @section('breadcrumb')
     <div class="row">
-        <div class="col-sm-6">
-            <h1 class="mb-0 fs-3">Transaksi Laundry</h1>
-        </div>
+        <div class="col-sm-6"><h1 class="mb-0 fs-3">Transaksi Laundry</h1></div>
         <div class="col-sm-6">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb float-sm-end">
@@ -21,30 +19,39 @@
 @section('content')
     <div class="card shadow-sm">
         <div class="card-header">
-            <form method="GET" action="{{ route('transaksi.index') }}" class="row g-2 align-items-center">
-                <div class="col-12 col-md-4">
-                    <input type="text" name="q" value="{{ $search }}" class="form-control form-control-sm" placeholder="Cari kode nota atau pelanggan...">
+            <div class="row g-2 align-items-center">
+                <div class="col-12 col-lg-9">
+                    <form method="GET" action="{{ route('transaksi.index') }}" class="row g-2 align-items-center">
+                        <div class="col-12 col-md-4">
+                            <input type="text" name="q" value="{{ $search }}" class="form-control form-control-sm" placeholder="Cari kode nota atau pelanggan...">
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <select name="status" class="form-select form-select-sm">
+                                <option value="">Semua Status</option>
+                                @foreach (\App\Models\Transaksi::STATUS_LIST as $item)
+                                    <option value="{{ $item }}" @selected($status === $item)>
+                                        {{ \App\Support\LaundryFormat::statusTransaksiLabel($item) }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <input type="date" name="tanggal" value="{{ $tanggal }}" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-funnel me-1"></i>Filter</button>
+                            @if ($search !== '' || $status || $tanggal)
+                                <a href="{{ route('transaksi.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                            @endif
+                        </div>
+                    </form>
                 </div>
-                <div class="col-6 col-md-3">
-                    <select name="status" class="form-select form-select-sm">
-                        <option value="">Semua Status</option>
-                        @foreach (\App\Models\Transaksi::STATUS_LIST as $item)
-                            <option value="{{ $item }}" @selected($status === $item)>
-                                {{ \App\Support\LaundryFormat::statusTransaksiLabel($item) }}
-                            </option>
-                        @endforeach
-                    </select>
+                <div class="col-12 col-lg-3 text-lg-end">
+                    <a href="{{ route('transaksi.create') }}" class="btn btn-sm btn-success">
+                        <i class="bi bi-plus-circle me-1"></i>Transaksi Baru
+                    </a>
                 </div>
-                <div class="col-6 col-md-2">
-                    <input type="date" name="tanggal" value="{{ $tanggal }}" class="form-control form-control-sm">
-                </div>
-                <div class="col-auto">
-                    <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-funnel me-1"></i>Filter</button>
-                    @if ($search !== '' || $status || $tanggal)
-                        <a href="{{ route('transaksi.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
-                    @endif
-                </div>
-            </form>
+            </div>
         </div>
         <div class="card-body table-responsive p-0">
             <table class="table table-bordered table-hover mb-0">
@@ -56,7 +63,7 @@
                         <th>Status Cucian</th>
                         <th class="text-end">Total</th>
                         <th>Pembayaran</th>
-                        <th class="text-end">Aksi</th>
+                        <th class="text-end" style="width: 140px">Opsi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -93,9 +100,23 @@
                                 @endif
                             </td>
                             <td class="text-end">
-                                <a href="{{ route('transaksi.show', $trx) }}" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-eye"></i> Detail
-                                </a>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ route('transaksi.show', $trx) }}" class="btn btn-outline-primary" title="Detail">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ route('transaksi.edit', $trx) }}" class="btn btn-outline-secondary" title="Ubah">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
+                                        data-bs-target="#hapus-trx-{{ $trx->id }}" title="Hapus">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                                @include('partials.delete-modal', [
+                                    'modalId' => 'hapus-trx-' . $trx->id,
+                                    'label' => $trx->kode_nota,
+                                    'action' => route('transaksi.destroy', $trx),
+                                ])
                             </td>
                         </tr>
                     @empty
