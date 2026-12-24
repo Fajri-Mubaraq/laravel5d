@@ -18,7 +18,11 @@ class TransaksiController extends Controller
         $status = $request->query('status');
         $tanggal = $request->query('tanggal');
 
+        $user = $request->user();
         $transaksis = Transaksi::with(['pelanggan.kartuMember', 'kasir', 'pembayarans', 'pengantaran'])
+            ->when($user && $user->isPelanggan(), function ($q) use ($user) {
+                $q->whereHas('pelanggan', fn ($p) => $p->where('user_id', $user->id));
+            })
             ->when($search !== '', function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
                     $sub->where('kode_nota', 'like', "%{$search}%")
@@ -94,8 +98,13 @@ class TransaksiController extends Controller
             ->with('success', 'Transaksi ' . $transaksi->kode_nota . ' berhasil dibuat.');
     }
 
-    public function show(Transaksi $transaksi)
+    public function show(Request $request, Transaksi $transaksi)
     {
+        $user = $request->user();
+        if ($user && $user->isPelanggan() && $transaksi->pelanggan->user_id !== $user->id) {
+            abort(403, 'Anda tidak memiliki akses ke transaksi ini.');
+        }
+
         $transaksi->load([
             'pelanggan.kartuMember',
             'kasir',

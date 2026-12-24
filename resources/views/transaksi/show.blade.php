@@ -26,9 +26,14 @@
                         <span class="badge {{ \App\Support\LaundryFormat::statusTransaksiBadge($transaksi->status) }} fs-6">
                             {{ \App\Support\LaundryFormat::statusTransaksiLabel($transaksi->status) }}
                         </span>
-                        <a href="{{ route('transaksi.edit', $transaksi) }}" class="btn btn-sm btn-outline-secondary">
-                            <i class="bi bi-pencil me-1"></i>Ubah
+                        <a href="{{ route('transaksi.nota', $transaksi) }}" target="_blank" class="btn btn-sm btn-danger">
+                            <i class="bi bi-file-earmark-pdf me-1"></i>Nota PDF
                         </a>
+                        @if (auth()->user()?->isStaff())
+                            <a href="{{ route('transaksi.edit', $transaksi) }}" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil me-1"></i>Ubah
+                            </a>
+                        @endif
                     </div>
                 </div>
                 <div class="card-body p-0 table-responsive">

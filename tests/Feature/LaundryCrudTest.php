@@ -8,6 +8,7 @@ use App\Models\Pelanggan;
 use App\Models\Pembayaran;
 use App\Models\Pewangi;
 use App\Models\Transaksi;
+use App\Models\User;
 use Database\Seeders\LaundrySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -22,6 +23,7 @@ class LaundryCrudTest extends TestCase
     {
         parent::setUp();
         $this->seed(LaundrySeeder::class);
+        $this->actingAs(User::where('role', 'admin')->firstOrFail());
     }
 
     public function test_kategori_crud_and_delete_protection(): void

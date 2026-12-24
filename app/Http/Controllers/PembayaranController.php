@@ -14,7 +14,11 @@ class PembayaranController extends Controller
         $metode = $request->query('metode');
         $status = $request->query('status');
 
+        $user = $request->user();
         $pembayarans = Pembayaran::with(['transaksi.pelanggan'])
+            ->when($user && $user->isPelanggan(), function ($q) use ($user) {
+                $q->whereHas('transaksi.pelanggan', fn ($p) => $p->where('user_id', $user->id));
+            })
             ->when($metode, fn ($q) => $q->where('metode', $metode))
             ->when($status, fn ($q) => $q->where('status_verifikasi', $status))
             ->latest('tgl_bayar')
@@ -27,8 +31,12 @@ class PembayaranController extends Controller
 
     public function create(Request $request)
     {
+        $user = $request->user();
         $transaksis = Transaksi::with(['pelanggan', 'pembayarans'])
             ->where('status', '!=', 'dibatalkan')
+            ->when($user && $user->isPelanggan(), function ($q) use ($user) {
+                $q->whereHas('pelanggan', fn ($p) => $p->where('user_id', $user->id));
+            })
             ->latest('tgl_masuk')
             ->get()
             ->filter(fn (Transaksi $t) => $t->sisaTagihan() > 0);
@@ -57,7 +65,12 @@ class PembayaranController extends Controller
             'bukti_bayar.max' => 'Ukuran bukti bayar maksimal 2 MB.',
         ]);
 
-        $transaksi = Transaksi::findOrFail($data['transaksi_id']);
+        $transaksi = Transaksi::with('pelanggan')->findOrFail($data['transaksi_id']);
+        $user = $request->user();
+        if ($user && $user->isPelanggan() && $transaksi->pelanggan->user_id !== $user->id) {
+            abort(403, 'Anda tidak dapat membayar nota milik pelanggan lain.');
+        }
+
         $sisa = $transaksi->sisaTagihan();
 
         if ((float) $data['jumlah_bayar'] > $sisa) {
@@ -70,7 +83,9 @@ class PembayaranController extends Controller
             $data['bukti_bayar'] = $request->file('bukti_bayar')->store('bukti-bayar', 'public');
         }
 
-        $data['status_verifikasi'] = $data['metode'] === 'tunai' ? 'terverifikasi' : 'menunggu';
+        $data['status_verifikasi'] = ($user && $user->isStaff() && $data['metode'] === 'tunai')
+            ? 'terverifikasi'
+            : 'menunggu';
 
         Pembayaran::create($data);
 

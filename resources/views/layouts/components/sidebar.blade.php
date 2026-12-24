@@ -20,7 +20,7 @@
                 <li class="nav-item">
                     <a href="{{ route('transaksi.index') }}" class="nav-link {{ request()->routeIs('transaksi.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-receipt-cutoff"></i>
-                        <p>Transaksi</p>
+                        <p>{{ auth()->user()?->isPelanggan() ? 'Pesanan Saya' : 'Transaksi' }}</p>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -29,49 +29,70 @@
                         <p>Pembayaran</p>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="{{ route('pengantaran.index') }}" class="nav-link {{ request()->routeIs('pengantaran.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-truck"></i>
-                        <p>Antar-Jemput</p>
-                    </a>
-                </li>
 
-                <li class="nav-header">DATA MASTER</li>
-                <li class="nav-item {{ request()->routeIs('kategori.*', 'layanan.*', 'pewangi.*', 'pelanggan.*') ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ request()->routeIs('kategori.*', 'layanan.*', 'pewangi.*', 'pelanggan.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-database-fill"></i>
-                        <p>
-                            Master Laundry
-                            <i class="nav-arrow bi bi-chevron-right"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="{{ route('kategori.index') }}" class="nav-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
-                                <i class="nav-icon bi bi-tags"></i>
-                                <p>Kategori Layanan</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ route('layanan.index') }}" class="nav-link {{ request()->routeIs('layanan.*') ? 'active' : '' }}">
-                                <i class="nav-icon bi bi-basket2"></i>
-                                <p>Layanan</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ route('pewangi.index') }}" class="nav-link {{ request()->routeIs('pewangi.*') ? 'active' : '' }}">
-                                <i class="nav-icon bi bi-droplet-half"></i>
-                                <p>Pewangi</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ route('pelanggan.index') }}" class="nav-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
-                                <i class="nav-icon bi bi-people"></i>
-                                <p>Pelanggan</p>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
+                @if (auth()->user()?->isStaff())
+                    <li class="nav-item">
+                        <a href="{{ route('pengantaran.index') }}" class="nav-link {{ request()->routeIs('pengantaran.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-truck"></i>
+                            <p>Antar-Jemput</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">DATA MASTER</li>
+                    <li class="nav-item {{ request()->routeIs('kategori.*', 'layanan.*', 'pewangi.*', 'pelanggan.*') ? 'menu-open' : '' }}">
+                        <a href="#" class="nav-link {{ request()->routeIs('kategori.*', 'layanan.*', 'pewangi.*', 'pelanggan.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-database-fill"></i>
+                            <p>
+                                Master Laundry
+                                <i class="nav-arrow bi bi-chevron-right"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a href="{{ route('kategori.index') }}" class="nav-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-tags"></i>
+                                    <p>Kategori Layanan</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('layanan.index') }}" class="nav-link {{ request()->routeIs('layanan.*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-basket2"></i>
+                                    <p>Layanan</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('pewangi.index') }}" class="nav-link {{ request()->routeIs('pewangi.*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-droplet-half"></i>
+                                    <p>Pewangi</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('pelanggan.index') }}" class="nav-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-people"></i>
+                                    <p>Pelanggan</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-header">LAPORAN</li>
+                    <li class="nav-item">
+                        <a href="{{ route('laporan.index') }}" class="nav-link {{ request()->routeIs('laporan.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-file-earmark-pdf"></i>
+                            <p>Laporan PDF</p>
+                        </a>
+                    </li>
+                @endif
+
+                @if (auth()->user()?->isAdmin())
+                    <li class="nav-header">SISTEM</li>
+                    <li class="nav-item">
+                        <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-person-gear"></i>
+                            <p>Kelola Pengguna</p>
+                        </a>
+                    </li>
+                @endif
             </ul>
         </nav>
     </div>

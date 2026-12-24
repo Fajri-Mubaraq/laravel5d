@@ -80,6 +80,7 @@ Phase progress (`P01`–`P06`) tracked with jobs, status, and proof links:
 - [P02: Migrations, Models, Factories, and Seeders](docs/progress/P02-application.md)
 - [P03: Application UI (AdminLTE 4)](docs/progress/P03-ui-and-features.md)
 - [P04: Dashboard and Full CRUD](docs/progress/P04-dashboard-and-crud.md)
+- [P05: Authentication, Access Levels, PDF Reports, and Scheduler](docs/progress/P05-auth-reports-scheduler.md)
 
 ## Project Structure
 
@@ -108,7 +109,7 @@ tests/Feature/         Automated feature tests
 - [x] P02: Migrations, models, factories, seeders, and relationship tests
 - [x] P03: AdminLTE 4 UI, dashboard, list and detail pages
 - [x] P04: Full CRUD, validation, business rules, and payment proof upload
-- [ ] P05: Authentication, role middleware, PDF reports, and daily scheduler
+- [x] P05: Authentication, role middleware, PDF reports, and daily scheduler
 - [ ] P06: Daily schedule, public tracking, dashboard charts, and WITA timezone
 
 ## Author
