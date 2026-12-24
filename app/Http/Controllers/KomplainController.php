@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Komplain;
 use App\Models\Transaksi;
+use App\Support\LaundryFormat;
+use App\Support\NotifikasiHelper;
 use Illuminate\Http\Request;
 
 class KomplainController extends Controller
@@ -114,7 +116,16 @@ class KomplainController extends Controller
             $payload['diselesaikan_pada'] = now();
         }
 
+        $komplain->load('transaksi.pelanggan');
         $komplain->update($payload);
+
+        NotifikasiHelper::kirim(
+            $komplain->transaksi->pelanggan?->user_id,
+            'Tanggapan Klaim Garansi',
+            'Klaim untuk nota ' . $komplain->transaksi->kode_nota . ' kini berstatus ' . LaundryFormat::statusKomplainLabel($data['status']) . '.',
+            route('komplain.show', $komplain, false),
+            'komplain'
+        );
 
         return back()->with('success', 'Tanggapan klaim berhasil disimpan.');
     }

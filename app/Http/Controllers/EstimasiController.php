@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Layanan;
 use App\Models\PaketLangganan;
+use App\Models\PengaturanOutlet;
 use App\Models\Pewangi;
 
 class EstimasiController extends Controller
@@ -23,6 +24,8 @@ class EstimasiController extends Controller
             ->orderBy('harga')
             ->get();
 
-        return view('estimasi.index', compact('layanans', 'pewangis', 'pakets'));
+        $outlet = PengaturanOutlet::aktif();
+
+        return view('estimasi.index', compact('layanans', 'pewangis', 'pakets', 'outlet'));
     }
 }

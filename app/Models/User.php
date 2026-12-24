@@ -42,6 +42,16 @@ class User extends Authenticatable
         return $this->hasMany(Pengantaran::class, 'kurir_id');
     }
 
+    public function notifikasiPenggunas(): HasMany
+    {
+        return $this->hasMany(NotifikasiPengguna::class);
+    }
+
+    public function notifikasiBelumDibacaCount(): int
+    {
+        return $this->notifikasiPenggunas()->whereNull('dibaca_pada')->count();
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';

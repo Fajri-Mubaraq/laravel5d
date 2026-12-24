@@ -53,6 +53,18 @@
                         <p>Paket Langganan</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ route('ulasan.index') }}" class="nav-link {{ request()->routeIs('ulasan.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-star" aria-hidden="true"></i>
+                        <p>Ulasan</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('notifikasi.index') }}" class="nav-link {{ request()->routeIs('notifikasi.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-bell" aria-hidden="true"></i>
+                        <p>Notifikasi</p>
+                    </a>
+                </li>
 
                 @if (auth()->user()?->isStaff())
                     <li class="nav-item">
@@ -175,6 +187,12 @@
                         <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-person-gear" aria-hidden="true"></i>
                             <p>Kelola Pengguna</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('pengaturan.edit') }}" class="nav-link {{ request()->routeIs('pengaturan.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-sliders" aria-hidden="true"></i>
+                            <p>Profil Outlet</p>
                         </a>
                     </li>
                 @endif

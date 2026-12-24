@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PengaturanOutlet;
 use App\Models\Transaksi;
 use Illuminate\Http\Request;
 
@@ -28,7 +29,9 @@ class TrackingController extends Controller
             }
         }
 
-        return view('tracking.index', compact('kodeNota', 'transaksi', 'namaMasked', 'hpMasked', 'notFound'));
+        $outlet = PengaturanOutlet::aktif();
+
+        return view('tracking.index', compact('kodeNota', 'transaksi', 'namaMasked', 'hpMasked', 'notFound', 'outlet'));
     }
 
     private function maskName(string $name): string

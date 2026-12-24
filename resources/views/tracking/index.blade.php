@@ -9,9 +9,10 @@
         <div class="text-center mb-4">
             <a href="{{ route('tracking.index') }}" class="link-body-emphasis text-decoration-none d-inline-flex align-items-center gap-2 mb-2">
                 @include('partials.brand-mark')
-                <span class="fs-2 fw-bold">LaundryKu</span>
+                <span class="fs-2 fw-bold">{{ $outlet->nama_outlet }}</span>
             </a>
-            <h1 class="h5 text-body-secondary mb-3">Lacak Status Cucian</h1>
+            <h1 class="h5 text-body-secondary mb-1">Lacak Status Cucian</h1>
+            <p class="small text-body-secondary mb-3">{{ $outlet->jam_operasional }} | {{ $outlet->telepon }}</p>
             <div class="d-flex flex-wrap justify-content-center gap-2">
                 <a href="{{ route('estimasi.index') }}" class="btn btn-sm btn-outline-secondary">Estimasi Harga</a>
                 @auth

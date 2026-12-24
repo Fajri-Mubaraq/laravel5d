@@ -14,8 +14,8 @@
         <table style="width: 100%; border-bottom: 0.6mm solid #000000;">
             <tr>
                 <td style="width: 70%; padding-bottom: 2mm;">
-                    <span class="judul">LAUNDRYKU</span><br>
-                    <span class="sub">Nota Transaksi | Banjarbaru, Kalimantan Selatan</span>
+                    <span class="judul">{{ strtoupper($outlet->nama_outlet) }}</span><br>
+                    <span class="sub">Nota Transaksi | {{ $outlet->kota }} | {{ $outlet->telepon }}</span>
                 </td>
                 <td style="width: 30%; text-align: right; padding-bottom: 2mm;">
                     <b>{{ $transaksi->kode_nota }}</b><br>
@@ -93,10 +93,10 @@
     <table style="width: 100%; font-size: 9pt;">
         <tr>
             <td style="width: 60%;">
-                Terima kasih telah mempercayakan cucian Anda kepada LaundryKu.
+                {{ $outlet->catatan_nota }}
             </td>
             <td style="width: 40%; text-align: right;">
-                Banjarbaru, {{ now()->format('d/m/Y') }}<br>
+                {{ $outlet->kota }}, {{ now()->format('d/m/Y') }}<br>
                 <b>{{ $transaksi->kasir->name }}</b>
             </td>
         </tr>

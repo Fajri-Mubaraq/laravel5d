@@ -111,6 +111,11 @@ class Transaksi extends Model
         return $this->hasOne(Pengambilan::class);
     }
 
+    public function ulasan(): HasOne
+    {
+        return $this->hasOne(Ulasan::class);
+    }
+
     public function totalTerbayar(): float
     {
         return (float) $this->pembayarans()

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pembayaran;
+use App\Models\PengaturanOutlet;
 use App\Models\Pengeluaran;
 use App\Models\Transaksi;
 use Illuminate\Http\Request;
@@ -69,7 +70,8 @@ class ReportController extends Controller
 
         $transaksi->load(['pelanggan.kartuMember', 'kasir', 'pewangi', 'detailTransaksis.layanan', 'pembayarans', 'pengantaran']);
 
-        $html = view('laporan.nota-pdf', compact('transaksi'))->render();
+        $outlet = PengaturanOutlet::aktif();
+        $html = view('laporan.nota-pdf', compact('transaksi', 'outlet'))->render();
 
         return $this->renderPdf($html, 'P', 'nota-' . $transaksi->kode_nota . '.pdf', 'Nota ' . $transaksi->kode_nota);
     }

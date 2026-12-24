@@ -12,10 +12,12 @@ use App\Http\Controllers\KomplainController;
 use App\Http\Controllers\LanggananController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\MesinController;
+use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PengambilanController;
 use App\Http\Controllers\PengantaranController;
+use App\Http\Controllers\PengaturanOutletController;
 use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\PerformaController;
 use App\Http\Controllers\PeriodeController;
@@ -29,6 +31,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ShiftKasirController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\TransaksiController;
+use App\Http\Controllers\UlasanController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -69,6 +72,13 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/langganan', [LanggananController::class, 'index'])->name('langganan.index');
 
+    Route::get('/ulasan', [UlasanController::class, 'index'])->name('ulasan.index');
+    Route::post('/ulasan', [UlasanController::class, 'store'])->name('ulasan.store');
+
+    Route::get('/notifikasi', [NotifikasiController::class, 'index'])->name('notifikasi.index');
+    Route::patch('/notifikasi/baca-semua', [NotifikasiController::class, 'bacaSemua'])->name('notifikasi.baca-semua');
+    Route::patch('/notifikasi/{notifikasi}/baca', [NotifikasiController::class, 'baca'])->name('notifikasi.baca')->whereNumber('notifikasi');
+
     Route::middleware('role:admin,kasir')->group(function () {
         Route::resource('pelanggan', PelangganController::class);
         Route::patch('/komplain/{komplain}/tanggapi', [KomplainController::class, 'tanggapi'])->name('komplain.tanggapi');
@@ -93,6 +103,7 @@ Route::middleware('auth')->group(function () {
         Route::patch('/pengambilan/{pengambilan}/serahkan', [PengambilanController::class, 'serahkan'])->name('pengambilan.serahkan')->whereNumber('pengambilan');
         Route::post('/langganan', [LanggananController::class, 'store'])->name('langganan.store');
         Route::patch('/langganan/{langganan}/pakai', [LanggananController::class, 'pakai'])->name('langganan.pakai')->whereNumber('langganan');
+        Route::patch('/ulasan/{ulasan}/balas', [UlasanController::class, 'balas'])->name('ulasan.balas')->whereNumber('ulasan');
         Route::get('/jadwal', [JadwalController::class, 'index'])->name('jadwal.index');
 
         Route::get('/laporan', [ReportController::class, 'index'])->name('laporan.index');
@@ -132,6 +143,8 @@ Route::middleware('auth')->group(function () {
         Route::delete('/pengeluaran/{pengeluaran}', [PengeluaranController::class, 'destroy'])->name('pengeluaran.destroy')->whereNumber('pengeluaran');
         Route::get('/laporan/laba-rugi/pdf', [ReportController::class, 'labaRugiPdf'])->name('laporan.labarugi.pdf');
         Route::get('/export/pengeluaran/csv', [ExportController::class, 'pengeluaranCsv'])->name('export.pengeluaran.csv');
+        Route::get('/pengaturan', [PengaturanOutletController::class, 'edit'])->name('pengaturan.edit');
+        Route::put('/pengaturan', [PengaturanOutletController::class, 'update'])->name('pengaturan.update');
         Route::resource('users', UserController::class)->except('show');
     });
 

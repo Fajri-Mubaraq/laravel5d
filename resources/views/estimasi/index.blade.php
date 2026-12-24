@@ -9,9 +9,10 @@
         <div class="text-center mb-4">
             <a href="{{ route('estimasi.index') }}" class="link-body-emphasis text-decoration-none d-inline-flex align-items-center gap-2 mb-2">
                 @include('partials.brand-mark')
-                <span class="fs-2 fw-bold">LaundryKu</span>
+                <span class="fs-2 fw-bold">{{ $outlet->nama_outlet }}</span>
             </a>
-            <h1 class="h5 text-body-secondary mb-3">Kalkulator Estimasi Biaya Laundry</h1>
+            <h1 class="h5 text-body-secondary mb-1">Kalkulator Estimasi Biaya Laundry</h1>
+            <p class="small text-body-secondary mb-3">{{ $outlet->jam_operasional }} | {{ $outlet->telepon }}</p>
             <div class="d-flex flex-wrap justify-content-center gap-2">
                 <a href="{{ route('tracking.index') }}" class="btn btn-sm btn-outline-secondary">Lacak Cucian</a>
                 @auth
@@ -63,8 +64,8 @@
                         </div>
 
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="calc-antar" value="10000">
-                            <label class="form-check-label" for="calc-antar">Tambahkan layanan antar-jemput (+Rp 10.000)</label>
+                            <input class="form-check-input" type="checkbox" id="calc-antar" value="{{ (float) $outlet->biaya_antar_default }}">
+                            <label class="form-check-label" for="calc-antar">Tambahkan layanan antar-jemput (+{{ \App\Support\LaundryFormat::rupiah($outlet->biaya_antar_default) }})</label>
                         </div>
                     </div>
                 </div>

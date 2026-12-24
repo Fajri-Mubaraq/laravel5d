@@ -269,6 +269,8 @@ class LaundryFormat
             'shift' => 'Shift Kasir',
             'langganan' => 'Langganan',
             'pengeluaran' => 'Pengeluaran',
+            'ulasan' => 'Ulasan',
+            'pengaturan' => 'Pengaturan',
             default => ucfirst($modul),
         };
     }
@@ -283,6 +285,8 @@ class LaundryFormat
             'shift' => 'text-bg-secondary',
             'langganan' => 'text-bg-primary',
             'pengeluaran' => 'text-bg-danger',
+            'ulasan' => 'text-bg-warning',
+            'pengaturan' => 'text-bg-secondary',
             default => 'text-bg-secondary',
         };
     }
@@ -316,6 +320,28 @@ class LaundryFormat
             'gaji' => 'Gaji Karyawan',
             'operasional' => 'Operasional Lain',
             default => ucfirst($kategori),
+        };
+    }
+
+    public static function kategoriNotifikasiLabel(string $kategori): string
+    {
+        return match ($kategori) {
+            'cucian' => 'Status Cucian',
+            'poin' => 'Poin Member',
+            'komplain' => 'Klaim Garansi',
+            'ulasan' => 'Ulasan',
+            default => 'Sistem',
+        };
+    }
+
+    public static function kategoriNotifikasiBadge(string $kategori): string
+    {
+        return match ($kategori) {
+            'cucian' => 'text-bg-info',
+            'poin' => 'text-bg-warning',
+            'komplain' => 'text-bg-danger',
+            'ulasan' => 'text-bg-success',
+            default => 'text-bg-secondary',
         };
     }
 }

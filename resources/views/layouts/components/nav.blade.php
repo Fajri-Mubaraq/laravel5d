@@ -1,11 +1,13 @@
 @php
     $navUser = auth()->user();
     $initials = '';
+    $unreadCount = 0;
     if ($navUser) {
         $words = preg_split('/\s+/', trim($navUser->name)) ?: [];
         foreach (array_slice($words, 0, 2) as $word) {
             $initials .= mb_strtoupper(mb_substr($word, 0, 1));
         }
+        $unreadCount = $navUser->notifikasiBelumDibacaCount();
     }
 @endphp
 
@@ -24,6 +26,18 @@
         </ul>
 
         <ul class="navbar-nav ms-auto align-items-center gap-1">
+            @auth
+                <li class="nav-item">
+                    <a class="nav-link position-relative" href="{{ route('notifikasi.index') }}" aria-label="Notifikasi{{ $unreadCount > 0 ? ', ' . $unreadCount . ' belum dibaca' : '' }}">
+                        <i class="bi bi-bell" aria-hidden="true"></i>
+                        @if ($unreadCount > 0)
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger" style="font-size: 0.65rem;">
+                                {{ $unreadCount > 9 ? '9+' : $unreadCount }}
+                            </span>
+                        @endif
+                    </a>
+                </li>
+            @endauth
             <li class="nav-item d-none d-sm-block">
                 <a class="nav-link" href="#" data-lte-toggle="fullscreen" aria-label="Mode layar penuh">
                     <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen" aria-hidden="true"></i>

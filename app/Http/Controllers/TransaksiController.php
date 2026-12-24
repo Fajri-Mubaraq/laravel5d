@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\TransaksiService;
 use App\Support\ActivityLogger;
 use App\Support\LaundryFormat;
+use App\Support\NotifikasiHelper;
 use Illuminate\Http\Request;
 
 class TransaksiController extends Controller
@@ -172,6 +173,7 @@ class TransaksiController extends Controller
         }
 
         $transaksi->update($payload);
+        $transaksi->load('pelanggan');
 
         ActivityLogger::catat(
             $request->user()?->id,
@@ -180,6 +182,16 @@ class TransaksiController extends Controller
             $transaksi->kode_nota,
             'Status cucian diubah menjadi ' . LaundryFormat::statusTransaksiLabel($data['status']) . '.'
         );
+
+        if (in_array($data['status'], ['selesai', 'diambil'], true)) {
+            NotifikasiHelper::kirim(
+                $transaksi->pelanggan?->user_id,
+                'Status Cucian ' . $transaksi->kode_nota,
+                'Status pesanan Anda kini: ' . LaundryFormat::statusTransaksiLabel($data['status']) . '.',
+                route('transaksi.show', $transaksi, false),
+                'cucian'
+            );
+        }
 
         return back()->with('success', 'Status transaksi berhasil diperbarui.');
     }

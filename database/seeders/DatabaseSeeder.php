@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             WorkshopSeeder::class,
             LoyaltyAndPickupSeeder::class,
             SubscriptionAndExpenseSeeder::class,
+            OutletExperienceSeeder::class,
         ]);
     }
 }

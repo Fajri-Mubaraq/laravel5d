@@ -6,6 +6,7 @@ use App\Models\KartuMember;
 use App\Models\PoinMutasi;
 use App\Models\Promo;
 use App\Support\ActivityLogger;
+use App\Support\NotifikasiHelper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -162,6 +163,14 @@ class PoinController extends Controller
                 'tukar_poin',
                 $kodePromo,
                 $kartu->pelanggan->nama . ' menukar ' . $paket['poin'] . ' poin menjadi voucher ' . $kodePromo . '.'
+            );
+
+            NotifikasiHelper::kirim(
+                $kartu->pelanggan?->user_id,
+                'Voucher Poin Tersedia',
+                'Kode voucher ' . $kodePromo . ' siap dipakai (berlaku 30 hari).',
+                route('poin.index', [], false),
+                'poin'
             );
 
             return ['kode' => $kodePromo];
