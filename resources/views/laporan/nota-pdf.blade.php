@@ -15,7 +15,7 @@
             <tr>
                 <td style="width: 70%; padding-bottom: 2mm;">
                     <span class="judul">LAUNDRYKU</span><br>
-                    <span class="sub">Nota Transaksi — Banjarbaru, Kalimantan Selatan</span>
+                    <span class="sub">Nota Transaksi | Banjarbaru, Kalimantan Selatan</span>
                 </td>
                 <td style="width: 30%; text-align: right; padding-bottom: 2mm;">
                     <b>{{ $transaksi->kode_nota }}</b><br>

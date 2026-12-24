@@ -68,12 +68,12 @@
                             </td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm">
-                                    <a href="{{ route('pewangi.edit', $pewangi) }}" class="btn btn-outline-secondary" title="Ubah">
-                                        <i class="bi bi-pencil"></i>
+                                    <a href="{{ route('pewangi.edit', $pewangi) }}" class="btn btn-outline-secondary" aria-label="Ubah {{ $pewangi->nama }}">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </a>
                                     <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                                        data-bs-target="#hapus-pewangi-{{ $pewangi->id }}" title="Hapus">
-                                        <i class="bi bi-trash"></i>
+                                        data-bs-target="#hapus-pewangi-{{ $pewangi->id }}" aria-label="Hapus {{ $pewangi->nama }}">
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                     </button>
                                 </div>
                                 @include('partials.delete-modal', [

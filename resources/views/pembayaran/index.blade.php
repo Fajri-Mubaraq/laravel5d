@@ -89,17 +89,17 @@
                                         <form action="{{ route('pembayaran.verifikasi', $bayar) }}" method="POST" class="d-inline">
                                             @csrf @method('PATCH')
                                             <input type="hidden" name="status_verifikasi" value="terverifikasi">
-                                            <button type="submit" class="btn btn-outline-success" title="Verifikasi"><i class="bi bi-check-lg"></i></button>
+                                            <button type="submit" class="btn btn-outline-success" aria-label="Verifikasi pembayaran {{ $bayar->transaksi->kode_nota }}"><i class="bi bi-check-lg" aria-hidden="true"></i></button>
                                         </form>
                                         <form action="{{ route('pembayaran.verifikasi', $bayar) }}" method="POST" class="d-inline">
                                             @csrf @method('PATCH')
                                             <input type="hidden" name="status_verifikasi" value="ditolak">
-                                            <button type="submit" class="btn btn-outline-warning" title="Tolak"><i class="bi bi-x-lg"></i></button>
+                                            <button type="submit" class="btn btn-outline-warning" aria-label="Tolak pembayaran {{ $bayar->transaksi->kode_nota }}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
                                         </form>
                                     @endif
                                     <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                                        data-bs-target="#hapus-bayar-{{ $bayar->id }}" title="Hapus">
-                                        <i class="bi bi-trash"></i>
+                                        data-bs-target="#hapus-bayar-{{ $bayar->id }}" aria-label="Hapus pembayaran {{ $bayar->transaksi->kode_nota }}">
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                     </button>
                                 </div>
                                 @include('partials.delete-modal', [

@@ -14,7 +14,7 @@
             <tr>
                 <td style="width: 100%; padding-bottom: 2mm;">
                     <span class="judul">LAUNDRYKU</span><br>
-                    <span class="sub">Sistem Manajemen Laundry — Banjarbaru, Kalimantan Selatan</span>
+                    <span class="sub">Sistem Manajemen Laundry | Banjarbaru, Kalimantan Selatan</span>
                 </td>
             </tr>
         </table>

@@ -77,15 +77,15 @@
                             <td class="text-center">{{ $pelanggan->transaksis_count }}</td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm">
-                                    <a href="{{ route('pelanggan.show', $pelanggan) }}" class="btn btn-outline-primary" title="Detail">
-                                        <i class="bi bi-eye"></i>
+                                    <a href="{{ route('pelanggan.show', $pelanggan) }}" class="btn btn-outline-primary" aria-label="Detail {{ $pelanggan->nama }}">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
                                     </a>
-                                    <a href="{{ route('pelanggan.edit', $pelanggan) }}" class="btn btn-outline-secondary" title="Ubah">
-                                        <i class="bi bi-pencil"></i>
+                                    <a href="{{ route('pelanggan.edit', $pelanggan) }}" class="btn btn-outline-secondary" aria-label="Ubah {{ $pelanggan->nama }}">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </a>
                                     <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                                        data-bs-target="#hapus-pelanggan-{{ $pelanggan->id }}" title="Hapus">
-                                        <i class="bi bi-trash"></i>
+                                        data-bs-target="#hapus-pelanggan-{{ $pelanggan->id }}" aria-label="Hapus {{ $pelanggan->nama }}">
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                     </button>
                                 </div>
                                 @include('partials.delete-modal', [

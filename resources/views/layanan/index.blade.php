@@ -78,15 +78,15 @@
                             </td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm">
-                                    <a href="{{ route('layanan.show', $layanan) }}" class="btn btn-outline-primary" title="Detail">
-                                        <i class="bi bi-eye"></i>
+                                    <a href="{{ route('layanan.show', $layanan) }}" class="btn btn-outline-primary" aria-label="Detail {{ $layanan->nama_layanan }}">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
                                     </a>
-                                    <a href="{{ route('layanan.edit', $layanan) }}" class="btn btn-outline-secondary" title="Ubah">
-                                        <i class="bi bi-pencil"></i>
+                                    <a href="{{ route('layanan.edit', $layanan) }}" class="btn btn-outline-secondary" aria-label="Ubah {{ $layanan->nama_layanan }}">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </a>
                                     <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                                        data-bs-target="#hapus-layanan-{{ $layanan->id }}" title="Hapus">
-                                        <i class="bi bi-trash"></i>
+                                        data-bs-target="#hapus-layanan-{{ $layanan->id }}" aria-label="Hapus {{ $layanan->nama_layanan }}">
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                     </button>
                                 </div>
                                 @include('partials.delete-modal', [

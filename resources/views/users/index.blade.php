@@ -74,10 +74,10 @@
                             </td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm">
-                                    <a href="{{ route('users.edit', $item) }}" class="btn btn-outline-secondary" title="Ubah"><i class="bi bi-pencil"></i></a>
+                                    <a href="{{ route('users.edit', $item) }}" class="btn btn-outline-secondary" aria-label="Ubah {{ $item->name }}"><i class="bi bi-pencil" aria-hidden="true"></i></a>
                                     @if ($item->id !== auth()->id())
                                         <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                                            data-bs-target="#hapus-user-{{ $item->id }}" title="Hapus"><i class="bi bi-trash"></i></button>
+                                            data-bs-target="#hapus-user-{{ $item->id }}" aria-label="Hapus {{ $item->name }}"><i class="bi bi-trash" aria-hidden="true"></i></button>
                                     @endif
                                 </div>
                                 @if ($item->id !== auth()->id())

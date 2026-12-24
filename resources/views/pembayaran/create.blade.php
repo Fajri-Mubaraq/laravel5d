@@ -28,7 +28,7 @@
                             <option value="">-- Pilih Nota --</option>
                             @foreach ($transaksis as $trx)
                                 <option value="{{ $trx->id }}" @selected((string) old('transaksi_id', $selectedTransaksiId) === (string) $trx->id)>
-                                    {{ $trx->kode_nota }} — {{ $trx->pelanggan->nama }} (Sisa: {{ \App\Support\LaundryFormat::rupiah($trx->sisaTagihan()) }})
+                                    {{ $trx->kode_nota }} - {{ $trx->pelanggan->nama }} (Sisa: {{ \App\Support\LaundryFormat::rupiah($trx->sisaTagihan()) }})
                                 </option>
                             @endforeach
                         </select>

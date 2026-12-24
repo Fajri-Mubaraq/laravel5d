@@ -2,60 +2,76 @@
 <html lang="id">
 @include('layouts.components.head')
 
-<body class="login-page bg-body-secondary">
-    <div class="login-box">
-        <div class="card card-outline card-primary shadow">
-            <div class="card-header text-center">
-                <a href="{{ route('login') }}" class="link-body-emphasis text-decoration-none">
-                    <h1 class="mb-0 fs-2 fw-bold">LaundryKu</h1>
+<body class="login-page bg-body-tertiary">
+    @include('partials.theme-toggle-public')
+
+    <main id="main-content" class="login-box">
+        <div class="card card-outline card-primary shadow-sm">
+            <div class="card-header text-center py-4">
+                <a href="{{ route('login') }}" class="link-body-emphasis text-decoration-none d-inline-flex align-items-center gap-2">
+                    @include('partials.brand-mark')
+                    <span class="fs-3 fw-bold">LaundryKu</span>
                 </a>
-                <p class="text-secondary small mb-0">Sistem Manajemen Laundry</p>
+                <p class="text-body-secondary small mb-0 mt-1">Sistem Manajemen Outlet Laundry</p>
             </div>
-            <div class="card-body login-card-body">
+            <div class="card-body login-card-body p-4">
                 @include('partials.alerts')
 
-                <p class="login-box-msg">Masuk ke akun Anda</p>
+                <h1 class="h6 text-center text-body-secondary mb-3">Masuk ke akun Anda</h1>
 
                 <form action="{{ route('login.attempt') }}" method="POST">
                     @csrf
-                    <div class="input-group mb-3">
-                        <div class="form-floating">
-                            <input id="login" name="login" type="text" value="{{ old('login') }}"
-                                class="form-control @error('login') is-invalid @enderror" placeholder="Email atau username" required autofocus>
-                            <label for="login">Email atau Username</label>
-                        </div>
-                        <div class="input-group-text"><i class="bi bi-person"></i></div>
+                    <div class="mb-3">
+                        <label for="login" class="form-label">Email atau Username</label>
+                        <input id="login" name="login" type="text" value="{{ old('login') }}"
+                            class="form-control @error('login') is-invalid @enderror"
+                            placeholder="contoh: admin@laundryku.test" autocomplete="username" required autofocus>
                     </div>
-                    <div class="input-group mb-3">
-                        <div class="form-floating">
-                            <input id="password" name="password" type="password" class="form-control" placeholder="Password" required>
-                            <label for="password">Password</label>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <input id="password" name="password" type="password" class="form-control"
+                                placeholder="Masukkan password" autocomplete="current-password" required>
+                            <button type="button" class="btn btn-outline-secondary" id="toggle-login-password"
+                                aria-label="Tampilkan password" aria-pressed="false">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
                         </div>
-                        <div class="input-group-text"><i class="bi bi-lock-fill"></i></div>
                     </div>
-                    <div class="row mb-3">
-                        <div class="col-7 d-flex align-items-center">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="remember" id="remember">
-                                <label class="form-check-label" for="remember">Ingat saya</label>
-                            </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="remember" id="remember">
+                            <label class="form-check-label small" for="remember">Ingat saya</label>
                         </div>
-                        <div class="col-5 d-grid">
-                            <button type="submit" class="btn btn-primary">Masuk</button>
-                        </div>
+                        <a href="{{ route('tracking.index') }}" class="small text-decoration-none">Lacak cucian</a>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-primary py-2 fw-semibold">Masuk</button>
                     </div>
                 </form>
 
-                <p class="mb-2 text-center small">
-                    Belum punya akun pelanggan? <a href="{{ route('register') }}" class="text-decoration-none">Daftar di sini</a>
-                </p>
-                <p class="mb-0 text-center small">
-                    <a href="{{ route('tracking.index') }}" class="text-decoration-none"><i class="bi bi-search me-1"></i>Lacak status cucian tanpa login</a>
+                <p class="mb-0 text-center small text-body-secondary">
+                    Belum punya akun pelanggan? <a href="{{ route('register') }}" class="text-decoration-none fw-medium">Daftar akun</a>
                 </p>
             </div>
         </div>
-    </div>
+    </main>
+
     @include('layouts.components.scripts')
+    <script>
+    (() => {
+        const btn = document.getElementById('toggle-login-password');
+        const input = document.getElementById('password');
+        if (!btn || !input) return;
+        btn.addEventListener('click', () => {
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.setAttribute('aria-pressed', String(show));
+            btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+            btn.querySelector('i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+        });
+    })();
+    </script>
 </body>
 
 </html>

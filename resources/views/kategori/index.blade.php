@@ -62,12 +62,12 @@
                             <td class="text-center"><span class="badge text-bg-info">{{ $kategori->layanans_count }}</span></td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm">
-                                    <a href="{{ route('kategori.edit', $kategori) }}" class="btn btn-outline-secondary" title="Ubah">
-                                        <i class="bi bi-pencil"></i>
+                                    <a href="{{ route('kategori.edit', $kategori) }}" class="btn btn-outline-secondary" aria-label="Ubah {{ $kategori->nama }}">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </a>
                                     <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                                        data-bs-target="#hapus-kategori-{{ $kategori->id }}" title="Hapus">
-                                        <i class="bi bi-trash"></i>
+                                        data-bs-target="#hapus-kategori-{{ $kategori->id }}" aria-label="Hapus {{ $kategori->nama }}">
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                     </button>
                                 </div>
                                 @include('partials.delete-modal', [

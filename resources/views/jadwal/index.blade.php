@@ -91,7 +91,7 @@
                                 <tr class="align-middle">
                                     <td>
                                         <a href="{{ route('transaksi.show', $antar->transaksi) }}" class="fw-semibold text-decoration-none">{{ $antar->transaksi->kode_nota }}</a>
-                                        <div class="small text-secondary">{{ $antar->transaksi->pelanggan->nama }} — {{ \App\Support\LaundryFormat::jenisAntarLabel($antar->jenis) }}</div>
+                                        <div class="small text-secondary">{{ $antar->transaksi->pelanggan->nama }} | {{ \App\Support\LaundryFormat::jenisAntarLabel($antar->jenis) }}</div>
                                     </td>
                                     <td class="small">{{ $antar->jadwal_antar->format('H:i') }} WITA</td>
                                     <td>

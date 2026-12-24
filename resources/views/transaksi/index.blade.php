@@ -101,15 +101,15 @@
                             </td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm">
-                                    <a href="{{ route('transaksi.show', $trx) }}" class="btn btn-outline-primary" title="Detail">
-                                        <i class="bi bi-eye"></i>
+                                    <a href="{{ route('transaksi.show', $trx) }}" class="btn btn-outline-primary" aria-label="Detail {{ $trx->kode_nota }}">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
                                     </a>
-                                    <a href="{{ route('transaksi.edit', $trx) }}" class="btn btn-outline-secondary" title="Ubah">
-                                        <i class="bi bi-pencil"></i>
+                                    <a href="{{ route('transaksi.edit', $trx) }}" class="btn btn-outline-secondary" aria-label="Ubah {{ $trx->kode_nota }}">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
                                     </a>
                                     <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal"
-                                        data-bs-target="#hapus-trx-{{ $trx->id }}" title="Hapus">
-                                        <i class="bi bi-trash"></i>
+                                        data-bs-target="#hapus-trx-{{ $trx->id }}" aria-label="Hapus {{ $trx->kode_nota }}">
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                     </button>
                                 </div>
                                 @include('partials.delete-modal', [
