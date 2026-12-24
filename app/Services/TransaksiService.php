@@ -5,8 +5,11 @@ namespace App\Services;
 use App\Models\Layanan;
 use App\Models\Pelanggan;
 use App\Models\Pewangi;
+use App\Models\PoinMutasi;
 use App\Models\Promo;
 use App\Models\Transaksi;
+use App\Support\ActivityLogger;
+use App\Support\LaundryFormat;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -113,8 +116,26 @@ class TransaksiService
                 $poinBaru = (int) floor($totalHarga / 10000);
                 if ($poinBaru > 0) {
                     $pelanggan->kartuMember->increment('poin', $poinBaru);
+                    $kartu = $pelanggan->kartuMember->fresh();
+                    PoinMutasi::create([
+                        'kartu_member_id' => $kartu->id,
+                        'transaksi_id' => $transaksi->id,
+                        'user_id' => $userId,
+                        'jenis' => 'perolehan',
+                        'poin' => $poinBaru,
+                        'saldo_setelah' => (int) $kartu->poin,
+                        'keterangan' => 'Perolehan poin dari transaksi ' . $transaksi->kode_nota,
+                    ]);
                 }
             }
+
+            ActivityLogger::catat(
+                $userId,
+                'transaksi',
+                'buat',
+                $transaksi->kode_nota,
+                'Transaksi dibuat untuk ' . $pelanggan->nama . ' total ' . LaundryFormat::rupiah($totalHarga) . '.'
+            );
 
             return $transaksi->load(['pelanggan.kartuMember', 'kasir', 'pewangi', 'promo', 'detailTransaksis.layanan', 'pengantaran']);
         });

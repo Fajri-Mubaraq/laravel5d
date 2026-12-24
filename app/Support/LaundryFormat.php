@@ -206,4 +206,80 @@ class LaundryFormat
             default => 'text-bg-secondary',
         };
     }
+
+    public static function jenisPoinLabel(string $jenis): string
+    {
+        return match ($jenis) {
+            'perolehan' => 'Perolehan',
+            'penukaran' => 'Penukaran',
+            'penyesuaian' => 'Penyesuaian',
+            default => ucfirst($jenis),
+        };
+    }
+
+    public static function jenisPoinBadge(string $jenis): string
+    {
+        return match ($jenis) {
+            'perolehan' => 'text-bg-success',
+            'penukaran' => 'text-bg-warning',
+            'penyesuaian' => 'text-bg-info',
+            default => 'text-bg-secondary',
+        };
+    }
+
+    public static function sesiSlotLabel(string $sesi): string
+    {
+        return match ($sesi) {
+            'pagi' => 'Pagi (08:00-12:00)',
+            'siang' => 'Siang (12:00-16:00)',
+            'sore' => 'Sore (16:00-20:00)',
+            default => ucfirst($sesi),
+        };
+    }
+
+    public static function statusPengambilanLabel(string $status): string
+    {
+        return match ($status) {
+            'menunggu' => 'Menunggu',
+            'terjadwal' => 'Terjadwal',
+            'diambil' => 'Diambil',
+            'lewat_jadwal' => 'Lewat Jadwal',
+            default => ucfirst($status),
+        };
+    }
+
+    public static function statusPengambilanBadge(string $status): string
+    {
+        return match ($status) {
+            'menunggu' => 'text-bg-secondary',
+            'terjadwal' => 'text-bg-info',
+            'diambil' => 'text-bg-success',
+            'lewat_jadwal' => 'text-bg-danger',
+            default => 'text-bg-secondary',
+        };
+    }
+
+    public static function modulAktivitasLabel(string $modul): string
+    {
+        return match ($modul) {
+            'transaksi' => 'Transaksi',
+            'pembayaran' => 'Pembayaran',
+            'poin' => 'Poin Member',
+            'pengambilan' => 'Rak & Ambil',
+            'shift' => 'Shift Kasir',
+            default => ucfirst($modul),
+        };
+    }
+
+    public static function modulAktivitasBadge(string $modul): string
+    {
+        return match ($modul) {
+            'transaksi' => 'text-bg-primary',
+            'pembayaran' => 'text-bg-success',
+            'poin' => 'text-bg-warning',
+            'pengambilan' => 'text-bg-info',
+            'shift' => 'text-bg-secondary',
+            default => 'text-bg-secondary',
+        };
+    }
 }

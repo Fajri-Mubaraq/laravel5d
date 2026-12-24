@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AktivitasLog;
 use App\Models\BahanBaku;
 use App\Models\Pembayaran;
 use App\Models\Transaksi;
@@ -85,6 +86,32 @@ class ExportController extends Controller
                 $b->isStokMenipis() ? 'Menipis' : 'Aman',
                 (float) $b->harga_beli,
                 $b->pemasok ?? '',
+            ])->all()
+        );
+    }
+
+    public function aktivitasCsv(Request $request): StreamedResponse
+    {
+        $modul = $request->query('modul');
+        $tanggal = $request->query('tanggal');
+
+        $rows = AktivitasLog::with('user')
+            ->when($modul, fn ($q) => $q->where('modul', $modul))
+            ->when($tanggal, fn ($q) => $q->whereDate('created_at', $tanggal))
+            ->latest('created_at')
+            ->latest('id')
+            ->get();
+
+        return $this->streamCsv(
+            'log-aktivitas-laundryku-' . now()->format('Ymd') . '.csv',
+            ['Waktu', 'Pengguna', 'Modul', 'Aksi', 'Referensi', 'Ringkasan'],
+            $rows->map(fn (AktivitasLog $log) => [
+                $log->created_at?->format('Y-m-d H:i:s') ?? '',
+                $log->user?->name ?? 'Sistem',
+                $log->modul,
+                $log->aksi,
+                $log->referensi,
+                $log->ringkasan,
             ])->all()
         );
     }

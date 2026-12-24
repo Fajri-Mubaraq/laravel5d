@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AktivitasController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BahanBakuController;
 use App\Http\Controllers\DashboardController;
@@ -11,10 +12,12 @@ use App\Http\Controllers\LayananController;
 use App\Http\Controllers\MesinController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\PengambilanController;
 use App\Http\Controllers\PengantaranController;
 use App\Http\Controllers\PerformaController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\PewangiController;
+use App\Http\Controllers\PoinController;
 use App\Http\Controllers\PraktikumController;
 use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\ProfileController;
@@ -54,6 +57,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/komplain', [KomplainController::class, 'store'])->name('komplain.store');
     Route::get('/komplain/{komplain}', [KomplainController::class, 'show'])->name('komplain.show')->whereNumber('komplain');
 
+    Route::get('/poin', [PoinController::class, 'index'])->name('poin.index');
+    Route::post('/poin/tukar', [PoinController::class, 'tukar'])->name('poin.tukar');
+
+    Route::get('/pengambilan', [PengambilanController::class, 'index'])->name('pengambilan.index');
+    Route::patch('/pengambilan/{pengambilan}/slot', [PengambilanController::class, 'updateSlot'])->name('pengambilan.slot')->whereNumber('pengambilan');
+
     Route::middleware('role:admin,kasir')->group(function () {
         Route::resource('pelanggan', PelangganController::class);
         Route::patch('/komplain/{komplain}/tanggapi', [KomplainController::class, 'tanggapi'])->name('komplain.tanggapi');
@@ -74,6 +83,8 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('pengantaran', PengantaranController::class)->except('show');
         Route::patch('/pengantaran/{pengantaran}/status', [PengantaranController::class, 'updateStatus'])->name('pengantaran.status');
+        Route::post('/pengambilan', [PengambilanController::class, 'store'])->name('pengambilan.store');
+        Route::patch('/pengambilan/{pengambilan}/serahkan', [PengambilanController::class, 'serahkan'])->name('pengambilan.serahkan')->whereNumber('pengambilan');
         Route::get('/jadwal', [JadwalController::class, 'index'])->name('jadwal.index');
 
         Route::get('/laporan', [ReportController::class, 'index'])->name('laporan.index');
@@ -105,6 +116,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('bahan', BahanBakuController::class)->except(['index', 'show']);
         Route::resource('mesin', MesinController::class)->except(['index', 'show']);
         Route::get('/performa', [PerformaController::class, 'index'])->name('performa.index');
+        Route::get('/aktivitas', [AktivitasController::class, 'index'])->name('aktivitas.index');
+        Route::get('/export/aktivitas/csv', [ExportController::class, 'aktivitasCsv'])->name('export.aktivitas.csv');
         Route::resource('users', UserController::class)->except('show');
     });
 

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Pembayaran;
 use App\Models\Transaksi;
+use App\Support\ActivityLogger;
+use App\Support\LaundryFormat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -99,9 +101,18 @@ class PembayaranController extends Controller
             'status_verifikasi' => ['required', 'in:terverifikasi,ditolak'],
         ]);
 
+        $pembayaran->load('transaksi');
         $pembayaran->update(['status_verifikasi' => $data['status_verifikasi']]);
 
         $label = $data['status_verifikasi'] === 'terverifikasi' ? 'diverifikasi' : 'ditolak';
+
+        ActivityLogger::catat(
+            $request->user()?->id,
+            'pembayaran',
+            'verifikasi',
+            $pembayaran->transaksi->kode_nota,
+            'Pembayaran ' . LaundryFormat::rupiah($pembayaran->jumlah_bayar) . ' ' . $label . '.'
+        );
 
         return back()->with('success', "Pembayaran berhasil {$label}.");
     }

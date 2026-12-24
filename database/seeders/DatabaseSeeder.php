@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             LaundrySeeder::class,
             OperationalSeeder::class,
             WorkshopSeeder::class,
+            LoyaltyAndPickupSeeder::class,
         ]);
     }
 }

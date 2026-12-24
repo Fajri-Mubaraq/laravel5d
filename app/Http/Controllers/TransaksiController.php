@@ -8,6 +8,8 @@ use App\Models\Pewangi;
 use App\Models\Transaksi;
 use App\Models\User;
 use App\Services\TransaksiService;
+use App\Support\ActivityLogger;
+use App\Support\LaundryFormat;
 use Illuminate\Http\Request;
 
 class TransaksiController extends Controller
@@ -114,6 +116,7 @@ class TransaksiController extends Controller
             'detailTransaksis.layanan.kategori',
             'pembayarans' => fn ($q) => $q->latest('tgl_bayar')->latest('id'),
             'pengantaran.kurir',
+            'pengambilan.petugas',
             'komplains' => fn ($q) => $q->latest('id'),
         ]);
 
@@ -169,6 +172,14 @@ class TransaksiController extends Controller
         }
 
         $transaksi->update($payload);
+
+        ActivityLogger::catat(
+            $request->user()?->id,
+            'transaksi',
+            'ubah_status',
+            $transaksi->kode_nota,
+            'Status cucian diubah menjadi ' . LaundryFormat::statusTransaksiLabel($data['status']) . '.'
+        );
 
         return back()->with('success', 'Status transaksi berhasil diperbarui.');
     }

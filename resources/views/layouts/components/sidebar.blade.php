@@ -35,6 +35,18 @@
                         <p>Klaim Garansi</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ route('poin.index') }}" class="nav-link {{ request()->routeIs('poin.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-award" aria-hidden="true"></i>
+                        <p>Poin & Hadiah</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('pengambilan.index') }}" class="nav-link {{ request()->routeIs('pengambilan.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-box2-heart" aria-hidden="true"></i>
+                        <p>Rak & Pengambilan</p>
+                    </a>
+                </li>
 
                 @if (auth()->user()?->isStaff())
                     <li class="nav-item">
@@ -127,6 +139,12 @@
                         <a href="{{ route('performa.index') }}" class="nav-link {{ request()->routeIs('performa.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-graph-up-arrow" aria-hidden="true"></i>
                             <p>Performa Outlet</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('aktivitas.index') }}" class="nav-link {{ request()->routeIs('aktivitas.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-journal-text" aria-hidden="true"></i>
+                            <p>Log Aktivitas</p>
                         </a>
                     </li>
                     <li class="nav-item">

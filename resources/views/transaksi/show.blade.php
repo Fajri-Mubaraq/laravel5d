@@ -260,6 +260,38 @@
                     @endif
                 </div>
             </div>
+
+            @if ($transaksi->pengambilan || (auth()->user()?->isStaff() && $transaksi->status === 'selesai'))
+                <div class="card shadow-sm mt-3">
+                    <div class="card-header d-flex justify-content-between align-items-center gap-2">
+                        <h3 class="card-title mb-0">Rak & Pengambilan</h3>
+                        <a href="{{ route('pengambilan.index') }}" class="btn btn-sm btn-outline-primary">Kelola</a>
+                    </div>
+                    <div class="card-body">
+                        @if ($transaksi->pengambilan)
+                            <dl class="row mb-0">
+                                <dt class="col-5">Kode Rak</dt>
+                                <dd class="col-7 fw-semibold tabular-nums">{{ $transaksi->pengambilan->kode_rak }}</dd>
+                                <dt class="col-5">Slot Ambil</dt>
+                                <dd class="col-7 tabular-nums">
+                                    {{ \App\Support\LaundryFormat::tanggal($transaksi->pengambilan->tanggal_slot) }}
+                                    <div class="small text-body-secondary">{{ \App\Support\LaundryFormat::sesiSlotLabel($transaksi->pengambilan->sesi_slot) }}</div>
+                                </dd>
+                                <dt class="col-5">Status</dt>
+                                <dd class="col-7">
+                                    <span class="badge {{ \App\Support\LaundryFormat::statusPengambilanBadge($transaksi->pengambilan->status) }}">
+                                        {{ \App\Support\LaundryFormat::statusPengambilanLabel($transaksi->pengambilan->status) }}
+                                    </span>
+                                </dd>
+                                <dt class="col-5">Pengambil</dt>
+                                <dd class="col-7 mb-0">{{ $transaksi->pengambilan->nama_pengambil ?? '-' }}</dd>
+                            </dl>
+                        @else
+                            <p class="text-body-secondary small mb-0">Cucian sudah selesai namun belum ditempatkan di rak pengambilan.</p>
+                        @endif
+                    </div>
+                </div>
+            @endif
         </div>
     </div>
 @endsection

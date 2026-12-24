@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\ShiftKasir;
+use App\Support\ActivityLogger;
+use App\Support\LaundryFormat;
 use Illuminate\Http\Request;
 
 class ShiftKasirController extends Controller
@@ -86,6 +88,14 @@ class ShiftKasirController extends Controller
             'status' => 'ditutup',
             'catatan' => $data['catatan'] ?? $shift->catatan,
         ]);
+
+        ActivityLogger::catat(
+            $user->id,
+            'shift',
+            'tutup_shift',
+            'SHIFT-' . $shift->id,
+            'Shift kasir ditutup dengan selisih ' . LaundryFormat::rupiah($selisih) . '.'
+        );
 
         return back()->with('success', 'Shift kasir berhasil ditutup.');
     }
