@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             ProdiSeeder::class,
             PraktikumSeeder::class,
             LaundrySeeder::class,
+            OperationalSeeder::class,
         ]);
     }
 }

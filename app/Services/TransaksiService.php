@@ -5,9 +5,11 @@ namespace App\Services;
 use App\Models\Layanan;
 use App\Models\Pelanggan;
 use App\Models\Pewangi;
+use App\Models\Promo;
 use App\Models\Transaksi;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class TransaksiService
 {
@@ -48,20 +50,44 @@ class TransaksiService
             $biayaPewangi = (float) ($pewangi?->biaya_tambahan ?? 0);
             $subtotal = $itemsTotal + $biayaPewangi;
             $diskon = round($subtotal * ($pelanggan->diskonAktif() / 100), 2);
+
+            $promo = null;
+            $diskonPromo = 0.0;
+            $kodePromo = strtoupper(trim((string) ($data['kode_promo'] ?? '')));
+            if ($kodePromo !== '') {
+                $promo = Promo::where('kode', $kodePromo)->lockForUpdate()->first();
+                if (! $promo || ! $promo->isBerlaku($tglMasuk)) {
+                    throw ValidationException::withMessages([
+                        'kode_promo' => 'Kode promo tidak ditemukan, sudah kedaluwarsa, atau kuota habis.',
+                    ]);
+                }
+
+                if ($subtotal < (float) $promo->min_transaksi) {
+                    throw ValidationException::withMessages([
+                        'kode_promo' => 'Subtotal belum memenuhi minimal transaksi promo sebesar Rp ' . number_format((float) $promo->min_transaksi, 0, ',', '.') . '.',
+                    ]);
+                }
+
+                $diskonPromo = $promo->hitungDiskon(max(0.0, $subtotal - $diskon));
+                $promo->increment('terpakai');
+            }
+
             $biayaAntar = $pengantaran ? (float) ($pengantaran['biaya'] ?? 0) : 0.0;
-            $totalHarga = max(0.0, $subtotal - $diskon + $biayaAntar);
+            $totalHarga = max(0.0, $subtotal - $diskon - $diskonPromo + $biayaAntar);
 
             $transaksi = Transaksi::create([
                 'kode_nota' => $this->generateKodeNota($tglMasuk),
                 'pelanggan_id' => $pelanggan->id,
                 'user_id' => $userId,
                 'pewangi_id' => $pewangi?->id,
+                'promo_id' => $promo?->id,
                 'tgl_masuk' => $tglMasuk->toDateString(),
                 'tgl_estimasi_selesai' => $data['tgl_estimasi_selesai']
                     ?? $tglMasuk->copy()->addDays($maxEstimasi)->toDateString(),
                 'status' => 'diterima',
                 'subtotal' => $subtotal,
                 'diskon' => $diskon,
+                'diskon_promo' => $diskonPromo,
                 'biaya_antar' => $biayaAntar,
                 'total_harga' => $totalHarga,
                 'catatan' => $data['catatan'] ?? null,
@@ -90,7 +116,7 @@ class TransaksiService
                 }
             }
 
-            return $transaksi->load(['pelanggan.kartuMember', 'kasir', 'pewangi', 'detailTransaksis.layanan', 'pengantaran']);
+            return $transaksi->load(['pelanggan.kartuMember', 'kasir', 'pewangi', 'promo', 'detailTransaksis.layanan', 'pengantaran']);
         });
     }
 
@@ -133,7 +159,7 @@ class TransaksiService
 
             $transaksi->refresh()->hitungUlangTotal();
 
-            return $transaksi->load(['pelanggan.kartuMember', 'kasir', 'pewangi', 'detailTransaksis.layanan', 'pengantaran']);
+            return $transaksi->load(['pelanggan.kartuMember', 'kasir', 'pewangi', 'promo', 'detailTransaksis.layanan', 'pengantaran']);
         });
     }
 

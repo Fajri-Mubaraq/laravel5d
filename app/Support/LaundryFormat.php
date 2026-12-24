@@ -132,4 +132,48 @@ class LaundryFormat
             default => ucfirst($role),
         };
     }
+
+    public static function kategoriKomplainLabel(string $kategori): string
+    {
+        return match ($kategori) {
+            'noda' => 'Noda Belum Hilang',
+            'tertukar' => 'Pakaian Tertukar',
+            'rusak' => 'Pakaian Rusak',
+            'terlambat' => 'Selesai Terlambat',
+            default => 'Lainnya',
+        };
+    }
+
+    public static function statusKomplainLabel(string $status): string
+    {
+        return match ($status) {
+            'terbuka' => 'Terbuka',
+            'diproses' => 'Diproses',
+            'selesai' => 'Selesai',
+            'ditolak' => 'Ditolak',
+            default => ucfirst($status),
+        };
+    }
+
+    public static function statusKomplainBadge(string $status): string
+    {
+        return match ($status) {
+            'terbuka' => 'text-bg-danger',
+            'diproses' => 'text-bg-warning',
+            'selesai' => 'text-bg-success',
+            'ditolak' => 'text-bg-secondary',
+            default => 'text-bg-secondary',
+        };
+    }
+
+    public static function solusiKomplainLabel(?string $solusi): string
+    {
+        return match ($solusi) {
+            'cuci_ulang' => 'Cuci Ulang Gratis',
+            'potongan_harga' => 'Potongan Harga',
+            'ganti_rugi' => 'Ganti Rugi',
+            'lainnya' => 'Lainnya',
+            default => '-',
+        };
+    }
 }

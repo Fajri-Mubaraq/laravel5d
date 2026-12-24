@@ -136,6 +136,14 @@
                             </select>
                         </div>
                         <div class="mb-3">
+                            <label for="kode_promo" class="form-label">Kode Promo / Voucher</label>
+                            <input type="text" id="kode_promo" name="kode_promo" value="{{ old('kode_promo') }}"
+                                class="form-control @error('kode_promo') is-invalid @enderror" placeholder="Opsional, misal HEMAT10">
+                            @error('kode_promo')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="mb-3">
                             <label for="tgl_masuk" class="form-label">Tanggal Masuk <span class="text-danger">*</span></label>
                             <input type="date" id="tgl_masuk" name="tgl_masuk" value="{{ old('tgl_masuk', today()->format('Y-m-d')) }}" class="form-control" required>
                         </div>

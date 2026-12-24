@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BahanBakuController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\KategoriLayananController;
+use App\Http\Controllers\KomplainController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PembayaranController;
@@ -13,6 +15,7 @@ use App\Http\Controllers\PewangiController;
 use App\Http\Controllers\PraktikumController;
 use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PromoController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\TransaksiController;
@@ -42,8 +45,18 @@ Route::middleware('auth')->group(function () {
     Route::get('/pembayaran/create', [PembayaranController::class, 'create'])->name('pembayaran.create');
     Route::post('/pembayaran', [PembayaranController::class, 'store'])->name('pembayaran.store');
 
+    Route::get('/komplain', [KomplainController::class, 'index'])->name('komplain.index');
+    Route::get('/komplain/create', [KomplainController::class, 'create'])->name('komplain.create');
+    Route::post('/komplain', [KomplainController::class, 'store'])->name('komplain.store');
+    Route::get('/komplain/{komplain}', [KomplainController::class, 'show'])->name('komplain.show')->whereNumber('komplain');
+
     Route::middleware('role:admin,kasir')->group(function () {
         Route::resource('pelanggan', PelangganController::class);
+        Route::patch('/komplain/{komplain}/tanggapi', [KomplainController::class, 'tanggapi'])->name('komplain.tanggapi');
+
+        Route::get('/bahan', [BahanBakuController::class, 'index'])->name('bahan.index');
+        Route::get('/bahan/{bahan}', [BahanBakuController::class, 'show'])->name('bahan.show')->whereNumber('bahan');
+        Route::post('/bahan/{bahan}/mutasi', [BahanBakuController::class, 'catatMutasi'])->name('bahan.mutasi')->whereNumber('bahan');
 
         Route::get('/transaksi/create', [TransaksiController::class, 'create'])->name('transaksi.create');
         Route::post('/transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
@@ -73,6 +86,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('kategori', KategoriLayananController::class)->except(['index', 'show']);
         Route::resource('layanan', LayananController::class)->except(['index', 'show']);
         Route::resource('pewangi', PewangiController::class)->except(['index', 'show']);
+        Route::resource('promo', PromoController::class)->except('show');
+        Route::resource('bahan', BahanBakuController::class)->except(['index', 'show']);
         Route::resource('users', UserController::class)->except('show');
     });
 

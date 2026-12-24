@@ -27,8 +27,13 @@
                             {{ \App\Support\LaundryFormat::statusTransaksiLabel($transaksi->status) }}
                         </span>
                         <a href="{{ route('transaksi.nota', $transaksi) }}" target="_blank" class="btn btn-sm btn-danger">
-                            <i class="bi bi-file-earmark-pdf me-1"></i>Nota PDF
+                            <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Nota PDF
                         </a>
+                        @if (in_array($transaksi->status, ['selesai', 'diambil'], true))
+                            <a href="{{ route('komplain.create', ['transaksi_id' => $transaksi->id]) }}" class="btn btn-sm btn-outline-warning">
+                                <i class="bi bi-flag me-1" aria-hidden="true"></i>Klaim Garansi
+                            </a>
+                        @endif
                         @if (auth()->user()?->isStaff())
                             <a href="{{ route('transaksi.edit', $transaksi) }}" class="btn btn-sm btn-outline-secondary">
                                 <i class="bi bi-pencil me-1"></i>Ubah
@@ -76,6 +81,12 @@
                                 <th colspan="4" class="text-end">Diskon Member</th>
                                 <td class="text-end text-success">- {{ \App\Support\LaundryFormat::rupiah($transaksi->diskon) }}</td>
                             </tr>
+                            @if ((float) $transaksi->diskon_promo > 0)
+                                <tr>
+                                    <th colspan="4" class="text-end">Diskon Promo ({{ $transaksi->promo?->kode ?? 'Promo' }})</th>
+                                    <td class="text-end text-success">- {{ \App\Support\LaundryFormat::rupiah($transaksi->diskon_promo) }}</td>
+                                </tr>
+                            @endif
                             <tr>
                                 <th colspan="4" class="text-end">Biaya Antar-Jemput</th>
                                 <td class="text-end">{{ \App\Support\LaundryFormat::rupiah($transaksi->biaya_antar) }}</td>

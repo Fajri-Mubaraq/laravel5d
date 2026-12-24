@@ -54,6 +54,7 @@ class TransaksiController extends Controller
         $validated = $request->validate([
             'pelanggan_id' => ['required', 'exists:pelanggans,id'],
             'pewangi_id' => ['nullable', 'exists:pewangis,id'],
+            'kode_promo' => ['nullable', 'string', 'max:30'],
             'tgl_masuk' => ['required', 'date'],
             'tgl_estimasi_selesai' => ['nullable', 'date', 'after_or_equal:tgl_masuk'],
             'catatan' => ['nullable', 'string'],
@@ -109,9 +110,11 @@ class TransaksiController extends Controller
             'pelanggan.kartuMember',
             'kasir',
             'pewangi',
+            'promo',
             'detailTransaksis.layanan.kategori',
             'pembayarans' => fn ($q) => $q->latest('tgl_bayar')->latest('id'),
             'pengantaran.kurir',
+            'komplains' => fn ($q) => $q->latest('id'),
         ]);
 
         return view('transaksi.show', compact('transaksi'));
@@ -132,6 +135,7 @@ class TransaksiController extends Controller
         $validated = $request->validate([
             'pelanggan_id' => ['required', 'exists:pelanggans,id'],
             'pewangi_id' => ['nullable', 'exists:pewangis,id'],
+            'kode_promo' => ['nullable', 'string', 'max:30'],
             'tgl_masuk' => ['required', 'date'],
             'tgl_estimasi_selesai' => ['nullable', 'date', 'after_or_equal:tgl_masuk'],
             'catatan' => ['nullable', 'string'],

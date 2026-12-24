@@ -25,12 +25,24 @@
                 </li>
                 <li class="nav-item">
                     <a href="{{ route('pembayaran.index') }}" class="nav-link {{ request()->routeIs('pembayaran.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-cash-coin"></i>
+                        <i class="nav-icon bi bi-cash-coin" aria-hidden="true"></i>
                         <p>Pembayaran</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('komplain.index') }}" class="nav-link {{ request()->routeIs('komplain.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-flag" aria-hidden="true"></i>
+                        <p>Klaim Garansi</p>
                     </a>
                 </li>
 
                 @if (auth()->user()?->isStaff())
+                    <li class="nav-item">
+                        <a href="{{ route('bahan.index') }}" class="nav-link {{ request()->routeIs('bahan.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-box-seam" aria-hidden="true"></i>
+                            <p>Stok Bahan</p>
+                        </a>
+                    </li>
                     <li class="nav-item">
                         <a href="{{ route('jadwal.index') }}" class="nav-link {{ request()->routeIs('jadwal.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-calendar-week"></i>
@@ -99,6 +111,12 @@
 
                 @if (auth()->user()?->isAdmin())
                     <li class="nav-header">SISTEM</li>
+                    <li class="nav-item">
+                        <a href="{{ route('promo.index') }}" class="nav-link {{ request()->routeIs('promo.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-ticket-perforated" aria-hidden="true"></i>
+                            <p>Promo & Voucher</p>
+                        </a>
+                    </li>
                     <li class="nav-item">
                         <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-person-gear"></i>

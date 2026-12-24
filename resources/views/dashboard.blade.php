@@ -96,6 +96,27 @@
             </div>
         </div>
     @else
+        @if ($stokMenipisCount > 0 || $komplainTerbukaCount > 0)
+            <div class="row g-3 mb-3">
+                @if ($stokMenipisCount > 0)
+                    <div class="col-12 col-md-6">
+                        <div class="alert alert-warning d-flex justify-content-between align-items-center mb-0">
+                            <span><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i><strong>{{ $stokMenipisCount }}</strong> bahan baku berada di bawah stok minimum.</span>
+                            <a href="{{ route('bahan.index', ['menipis' => 1]) }}" class="btn btn-sm btn-outline-dark">Periksa Stok</a>
+                        </div>
+                    </div>
+                @endif
+                @if ($komplainTerbukaCount > 0)
+                    <div class="col-12 col-md-6">
+                        <div class="alert alert-danger d-flex justify-content-between align-items-center mb-0">
+                            <span><i class="bi bi-flag me-2" aria-hidden="true"></i><strong>{{ $komplainTerbukaCount }}</strong> klaim garansi menunggu penanganan.</span>
+                            <a href="{{ route('komplain.index', ['status' => 'terbuka']) }}" class="btn btn-sm btn-outline-light">Tangani</a>
+                        </div>
+                    </div>
+                @endif
+            </div>
+        @endif
+
         <div class="row g-3 mb-4">
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="info-box shadow-sm">

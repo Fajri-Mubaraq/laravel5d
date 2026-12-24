@@ -27,12 +27,14 @@ class Transaksi extends Model
         'pelanggan_id',
         'user_id',
         'pewangi_id',
+        'promo_id',
         'tgl_masuk',
         'tgl_estimasi_selesai',
         'tgl_diambil',
         'status',
         'subtotal',
         'diskon',
+        'diskon_promo',
         'biaya_antar',
         'total_harga',
         'catatan',
@@ -46,6 +48,7 @@ class Transaksi extends Model
             'tgl_diambil' => 'date',
             'subtotal' => 'decimal:2',
             'diskon' => 'decimal:2',
+            'diskon_promo' => 'decimal:2',
             'biaya_antar' => 'decimal:2',
             'total_harga' => 'decimal:2',
         ];
@@ -64,6 +67,16 @@ class Transaksi extends Model
     public function pewangi(): BelongsTo
     {
         return $this->belongsTo(Pewangi::class);
+    }
+
+    public function promo(): BelongsTo
+    {
+        return $this->belongsTo(Promo::class);
+    }
+
+    public function komplains(): HasMany
+    {
+        return $this->hasMany(Komplain::class);
     }
 
     public function detailTransaksis(): HasMany
@@ -115,11 +128,13 @@ class Transaksi extends Model
         $diskon = round($subtotal * ($diskonPersen / 100), 2);
 
         $biayaAntar = (float) ($this->pengantaran?->biaya ?? $this->biaya_antar);
-        $totalHarga = max(0.0, $subtotal - $diskon + $biayaAntar);
+        $diskonPromo = (float) $this->diskon_promo;
+        $totalHarga = max(0.0, $subtotal - $diskon - $diskonPromo + $biayaAntar);
 
         $this->update([
             'subtotal' => $subtotal,
             'diskon' => $diskon,
+            'diskon_promo' => $diskonPromo,
             'biaya_antar' => $biayaAntar,
             'total_harga' => $totalHarga,
         ]);

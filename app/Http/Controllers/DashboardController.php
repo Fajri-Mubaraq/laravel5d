@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BahanBaku;
 use App\Models\DetailTransaksi;
+use App\Models\Komplain;
 use App\Models\Pelanggan;
 use App\Models\Pembayaran;
 use App\Models\Pengantaran;
@@ -95,6 +97,9 @@ class DashboardController extends Controller
             ->pluck('total', 'status');
         $totalTransaksi = max(1, (int) $statusCounts->sum());
 
+        $stokMenipisCount = BahanBaku::whereColumn('stok', '<=', 'stok_minimum')->count();
+        $komplainTerbukaCount = Komplain::whereIn('status', ['terbuka', 'diproses'])->count();
+
         return view('dashboard', compact(
             'totalPelanggan',
             'transaksiAktif',
@@ -107,7 +112,9 @@ class DashboardController extends Controller
             'layananTerlaris',
             'maxOrder',
             'statusCounts',
-            'totalTransaksi'
+            'totalTransaksi',
+            'stokMenipisCount',
+            'komplainTerbukaCount'
         ));
     }
 }
