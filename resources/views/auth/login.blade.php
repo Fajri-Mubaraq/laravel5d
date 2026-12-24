@@ -6,7 +6,7 @@
     <div class="login-box">
         <div class="card card-outline card-primary shadow">
             <div class="card-header text-center">
-                <a href="{{ route('login') }}" class="link-dark text-decoration-none">
+                <a href="{{ route('login') }}" class="link-body-emphasis text-decoration-none">
                     <h1 class="mb-0 fs-2 fw-bold">LaundryKu</h1>
                 </a>
                 <p class="text-secondary small mb-0">Sistem Manajemen Laundry</p>

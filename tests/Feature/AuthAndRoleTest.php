@@ -40,6 +40,20 @@ class AuthAndRoleTest extends TestCase
             'login' => 'kasir@laundryku.test',
             'password' => 'password',
         ])->assertRedirect(route('dashboard'));
+
+        $this->post(route('logout'))->assertRedirect(route('login'));
+
+        $this->post(route('login.attempt'), [
+            'login' => 'Admin@laundryku.test',
+            'password' => 'password',
+        ])->assertRedirect(route('dashboard'));
+
+        $this->post(route('logout'))->assertRedirect(route('login'));
+
+        $this->post(route('login.attempt'), [
+            'login' => 'ADMIN',
+            'password' => 'password',
+        ])->assertRedirect(route('dashboard'));
     }
 
     public function test_customer_registration_creates_linked_pelanggan(): void

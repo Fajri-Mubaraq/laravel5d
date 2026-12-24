@@ -20,7 +20,7 @@
     @if ($jumlahMenipis > 0)
         <div class="alert alert-warning d-flex justify-content-between align-items-center">
             <span><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i><strong>{{ $jumlahMenipis }}</strong> item berada pada atau di bawah batas stok minimum.</span>
-            <a href="{{ route('bahan.index', ['menipis' => $menipis ? 0 : 1]) }}" class="btn btn-sm btn-outline-dark">
+            <a href="{{ route('bahan.index', ['menipis' => $menipis ? 0 : 1]) }}" class="btn btn-sm btn-warning">
                 {{ $menipis ? 'Tampilkan Semua' : 'Filter Menipis' }}
             </a>
         </div>

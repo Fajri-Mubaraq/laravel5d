@@ -27,7 +27,8 @@ class AuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
-        $throttleKey = Str::transliterate(Str::lower($credentials['login']) . '|' . $request->ip());
+        $loginValue = strtolower(trim($credentials['login']));
+        $throttleKey = Str::transliterate($loginValue . '|' . $request->ip());
 
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
@@ -37,10 +38,10 @@ class AuthController extends Controller
             ]);
         }
 
-        $field = filter_var($credentials['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $field = filter_var($loginValue, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
         $remember = $request->boolean('remember');
 
-        if (! Auth::attempt([$field => $credentials['login'], 'password' => $credentials['password']], $remember)) {
+        if (! Auth::attempt([$field => $loginValue, 'password' => $credentials['password']], $remember)) {
             RateLimiter::hit($throttleKey, 60);
 
             return back()->withInput($request->only('login'))->withErrors([

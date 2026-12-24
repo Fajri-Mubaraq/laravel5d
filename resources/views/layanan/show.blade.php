@@ -60,7 +60,7 @@
                 </div>
                 <div class="card-body">
                     @forelse ($layanan->pewangis as $pewangi)
-                        <span class="badge text-bg-light border me-1 mb-1 p-2">
+                        <span class="badge bg-body-tertiary text-body border me-1 mb-1 p-2">
                             <i class="bi bi-droplet text-primary me-1"></i>
                             {{ $pewangi->nama }} ({{ $pewangi->aroma }})
                             @if ($pewangi->biaya_tambahan > 0)

@@ -29,7 +29,7 @@
                     <a href="{{ route('jadwal.index') }}" class="btn btn-sm btn-outline-secondary">Hari Ini</a>
                 </div>
                 <div class="col text-md-end">
-                    <span class="badge text-bg-light border">Waktu server: {{ now()->format('d/m/Y H:i') }} WITA</span>
+                    <span class="badge bg-body-tertiary text-body border">Waktu server: {{ now()->format('d/m/Y H:i') }} WITA</span>
                 </div>
             </form>
         </div>

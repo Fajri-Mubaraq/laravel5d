@@ -102,7 +102,7 @@
                     <div class="col-12 col-md-6">
                         <div class="alert alert-warning d-flex justify-content-between align-items-center mb-0">
                             <span><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i><strong>{{ $stokMenipisCount }}</strong> bahan baku berada di bawah stok minimum.</span>
-                            <a href="{{ route('bahan.index', ['menipis' => 1]) }}" class="btn btn-sm btn-outline-dark">Periksa Stok</a>
+                            <a href="{{ route('bahan.index', ['menipis' => 1]) }}" class="btn btn-sm btn-warning">Periksa Stok</a>
                         </div>
                     </div>
                 @endif
@@ -110,7 +110,7 @@
                     <div class="col-12 col-md-6">
                         <div class="alert alert-danger d-flex justify-content-between align-items-center mb-0">
                             <span><i class="bi bi-flag me-2" aria-hidden="true"></i><strong>{{ $komplainTerbukaCount }}</strong> klaim garansi menunggu penanganan.</span>
-                            <a href="{{ route('komplain.index', ['status' => 'terbuka']) }}" class="btn btn-sm btn-outline-light">Tangani</a>
+                            <a href="{{ route('komplain.index', ['status' => 'terbuka']) }}" class="btn btn-sm btn-danger">Tangani</a>
                         </div>
                     </div>
                 @endif

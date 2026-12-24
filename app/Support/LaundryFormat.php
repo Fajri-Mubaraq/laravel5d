@@ -119,7 +119,7 @@ class LaundryFormat
         return match ($level) {
             'gold' => 'text-bg-warning',
             'silver' => 'text-bg-secondary',
-            default => 'text-bg-light border',
+            default => 'bg-body-tertiary text-body border',
         };
     }
 
