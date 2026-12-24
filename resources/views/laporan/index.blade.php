@@ -96,5 +96,38 @@
                 </div>
             </div>
         </div>
+
+        @if (auth()->user()?->isAdmin())
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center gap-2">
+                        <h2 class="card-title h6 mb-0 fw-semibold">Laporan Laba Rugi & Pengeluaran</h2>
+                        <a href="{{ route('pengeluaran.index') }}" class="btn btn-sm btn-outline-secondary">Kelola Pengeluaran</a>
+                    </div>
+                    <form action="{{ route('laporan.labarugi.pdf') }}" method="GET" target="_blank">
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="lr-dari" class="form-label">Dari Tanggal</label>
+                                    <input id="lr-dari" type="date" name="dari" value="{{ now()->startOfMonth()->format('Y-m-d') }}" class="form-control" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lr-sampai" class="form-label">Sampai Tanggal</label>
+                                    <input id="lr-sampai" type="date" name="sampai" value="{{ now()->format('Y-m-d') }}" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer d-flex flex-wrap justify-content-end gap-2">
+                            <button type="submit" formaction="{{ route('export.pengeluaran.csv') }}" class="btn btn-outline-primary">
+                                <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>Ekspor CSV Pengeluaran
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Cetak PDF Laba Rugi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        @endif
     </div>
 @endsection

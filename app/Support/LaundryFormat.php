@@ -267,6 +267,8 @@ class LaundryFormat
             'poin' => 'Poin Member',
             'pengambilan' => 'Rak & Ambil',
             'shift' => 'Shift Kasir',
+            'langganan' => 'Langganan',
+            'pengeluaran' => 'Pengeluaran',
             default => ucfirst($modul),
         };
     }
@@ -279,7 +281,41 @@ class LaundryFormat
             'poin' => 'text-bg-warning',
             'pengambilan' => 'text-bg-info',
             'shift' => 'text-bg-secondary',
+            'langganan' => 'text-bg-primary',
+            'pengeluaran' => 'text-bg-danger',
             default => 'text-bg-secondary',
+        };
+    }
+
+    public static function statusLanggananLabel(string $status): string
+    {
+        return match ($status) {
+            'aktif' => 'Aktif',
+            'habis' => 'Habis',
+            'kedaluwarsa' => 'Kedaluwarsa',
+            default => ucfirst($status),
+        };
+    }
+
+    public static function statusLanggananBadge(string $status): string
+    {
+        return match ($status) {
+            'aktif' => 'text-bg-success',
+            'habis' => 'text-bg-warning',
+            'kedaluwarsa' => 'text-bg-danger',
+            default => 'text-bg-secondary',
+        };
+    }
+
+    public static function kategoriPengeluaranLabel(string $kategori): string
+    {
+        return match ($kategori) {
+            'listrik_air' => 'Listrik & Air',
+            'bahan_baku' => 'Bahan Baku',
+            'perawatan_mesin' => 'Perawatan Mesin',
+            'gaji' => 'Gaji Karyawan',
+            'operasional' => 'Operasional Lain',
+            default => ucfirst($kategori),
         };
     }
 }

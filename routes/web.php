@@ -4,16 +4,19 @@ use App\Http\Controllers\AktivitasController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BahanBakuController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EstimasiController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\KategoriLayananController;
 use App\Http\Controllers\KomplainController;
+use App\Http\Controllers\LanggananController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\MesinController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PengambilanController;
 use App\Http\Controllers\PengantaranController;
+use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\PerformaController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\PewangiController;
@@ -31,6 +34,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : redirect()->route('login'));
 Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking.index');
+Route::get('/estimasi', [EstimasiController::class, 'index'])->name('estimasi.index');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -63,6 +67,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/pengambilan', [PengambilanController::class, 'index'])->name('pengambilan.index');
     Route::patch('/pengambilan/{pengambilan}/slot', [PengambilanController::class, 'updateSlot'])->name('pengambilan.slot')->whereNumber('pengambilan');
 
+    Route::get('/langganan', [LanggananController::class, 'index'])->name('langganan.index');
+
     Route::middleware('role:admin,kasir')->group(function () {
         Route::resource('pelanggan', PelangganController::class);
         Route::patch('/komplain/{komplain}/tanggapi', [KomplainController::class, 'tanggapi'])->name('komplain.tanggapi');
@@ -85,6 +91,8 @@ Route::middleware('auth')->group(function () {
         Route::patch('/pengantaran/{pengantaran}/status', [PengantaranController::class, 'updateStatus'])->name('pengantaran.status');
         Route::post('/pengambilan', [PengambilanController::class, 'store'])->name('pengambilan.store');
         Route::patch('/pengambilan/{pengambilan}/serahkan', [PengambilanController::class, 'serahkan'])->name('pengambilan.serahkan')->whereNumber('pengambilan');
+        Route::post('/langganan', [LanggananController::class, 'store'])->name('langganan.store');
+        Route::patch('/langganan/{langganan}/pakai', [LanggananController::class, 'pakai'])->name('langganan.pakai')->whereNumber('langganan');
         Route::get('/jadwal', [JadwalController::class, 'index'])->name('jadwal.index');
 
         Route::get('/laporan', [ReportController::class, 'index'])->name('laporan.index');
@@ -118,6 +126,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/performa', [PerformaController::class, 'index'])->name('performa.index');
         Route::get('/aktivitas', [AktivitasController::class, 'index'])->name('aktivitas.index');
         Route::get('/export/aktivitas/csv', [ExportController::class, 'aktivitasCsv'])->name('export.aktivitas.csv');
+        Route::post('/langganan/paket', [LanggananController::class, 'storePaket'])->name('langganan.paket.store');
+        Route::get('/pengeluaran', [PengeluaranController::class, 'index'])->name('pengeluaran.index');
+        Route::post('/pengeluaran', [PengeluaranController::class, 'store'])->name('pengeluaran.store');
+        Route::delete('/pengeluaran/{pengeluaran}', [PengeluaranController::class, 'destroy'])->name('pengeluaran.destroy')->whereNumber('pengeluaran');
+        Route::get('/laporan/laba-rugi/pdf', [ReportController::class, 'labaRugiPdf'])->name('laporan.labarugi.pdf');
+        Route::get('/export/pengeluaran/csv', [ExportController::class, 'pengeluaranCsv'])->name('export.pengeluaran.csv');
         Route::resource('users', UserController::class)->except('show');
     });
 

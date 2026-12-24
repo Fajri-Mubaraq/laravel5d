@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pembayaran;
+use App\Models\Pengeluaran;
 use App\Models\Transaksi;
 use Illuminate\Http\Request;
 use Spipu\Html2Pdf\Html2Pdf;
@@ -71,6 +72,44 @@ class ReportController extends Controller
         $html = view('laporan.nota-pdf', compact('transaksi'))->render();
 
         return $this->renderPdf($html, 'P', 'nota-' . $transaksi->kode_nota . '.pdf', 'Nota ' . $transaksi->kode_nota);
+    }
+
+    public function labaRugiPdf(Request $request)
+    {
+        $dari = $request->query('dari', now()->startOfMonth()->toDateString());
+        $sampai = $request->query('sampai', now()->toDateString());
+
+        $totalPemasukan = (float) Pembayaran::where('status_verifikasi', 'terverifikasi')
+            ->whereDate('tgl_bayar', '>=', $dari)
+            ->whereDate('tgl_bayar', '<=', $sampai)
+            ->sum('jumlah_bayar');
+
+        $pengeluarans = Pengeluaran::with('user')
+            ->whereDate('tanggal', '>=', $dari)
+            ->whereDate('tanggal', '<=', $sampai)
+            ->orderBy('tanggal')
+            ->get();
+
+        $ringkasanKategori = $pengeluarans->groupBy('kategori')
+            ->map(fn ($rows) => [
+                'jumlah' => $rows->count(),
+                'total' => (float) $rows->sum('nominal'),
+            ]);
+
+        $totalPengeluaran = (float) $pengeluarans->sum('nominal');
+        $labaBersih = $totalPemasukan - $totalPengeluaran;
+
+        $html = view('laporan.laba-rugi-pdf', compact(
+            'dari',
+            'sampai',
+            'totalPemasukan',
+            'pengeluarans',
+            'ringkasanKategori',
+            'totalPengeluaran',
+            'labaBersih'
+        ))->render();
+
+        return $this->renderPdf($html, 'P', 'laporan-laba-rugi-laundry.pdf', 'Laporan Laba Rugi LaundryKu');
     }
 
     private function renderPdf(string $html, string $orientation, string $filename, string $title)

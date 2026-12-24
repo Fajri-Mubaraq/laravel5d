@@ -43,7 +43,10 @@
                             <input class="form-check-input" type="checkbox" name="remember" id="remember">
                             <label class="form-check-label small" for="remember">Ingat saya</label>
                         </div>
-                        <a href="{{ route('tracking.index') }}" class="small text-decoration-none">Lacak cucian</a>
+                        <div class="d-flex gap-3 small">
+                            <a href="{{ route('estimasi.index') }}" class="text-decoration-none">Estimasi harga</a>
+                            <a href="{{ route('tracking.index') }}" class="text-decoration-none">Lacak cucian</a>
+                        </div>
                     </div>
                     <div class="d-grid mb-3">
                         <button type="submit" class="btn btn-primary py-2 fw-semibold">Masuk</button>

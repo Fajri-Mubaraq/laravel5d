@@ -87,7 +87,7 @@ Public tracking page (no login required): <http://localhost:8000/tracking>
 
 ## Progress
 
-Phase progress (`P01`–`P06`) tracked with jobs, status, and proof links:
+Phase progress (`P01`–`P10`) tracked with jobs, status, and proof links:
 - [P01: Database Design and Table Relationships](docs/progress/P01-database-design.md)
 - [P02: Migrations, Models, Factories, and Seeders](docs/progress/P02-application.md)
 - [P03: Application UI (AdminLTE 4)](docs/progress/P03-ui-and-features.md)
@@ -97,6 +97,7 @@ Phase progress (`P01`–`P06`) tracked with jobs, status, and proof links:
 - [P07: Promos, Supply Inventory, and Wash-Guarantee Claims](docs/progress/P07-promos-inventory-and-claims.md)
 - [P08: Workshop Machines, Cashier Shifts, CSV Exports, and Analytics](docs/progress/P08-machines-shifts-and-exports.md)
 - [P09: Loyalty Point Redemption, Pickup Rack Slots, and Activity Audit Log](docs/progress/P09-loyalty-slots-and-audit.md)
+- [P10: Prepaid Weight Subscriptions, Outlet Expenses, Profit/Loss, and Price Estimator](docs/progress/P10-subscriptions-expenses-and-estimator.md)
 
 ## Project Structure
 
@@ -130,6 +131,7 @@ tests/Feature/         Automated feature tests
 - [x] P07: Promos/vouchers, supply stock mutations, and wash-guarantee claims
 - [x] P08: Workshop machines, cashier shifts, CSV exports, and outlet analytics
 - [x] P09: Member loyalty point redemption, pickup rack slots, and admin activity audit log
+- [x] P10: Prepaid weight subscriptions, outlet expenses & profit/loss reports, and public price estimator
 
 ## Author
 

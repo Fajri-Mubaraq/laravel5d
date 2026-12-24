@@ -47,6 +47,12 @@
                         <p>Rak & Pengambilan</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ route('langganan.index') }}" class="nav-link {{ request()->routeIs('langganan.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-bag-heart" aria-hidden="true"></i>
+                        <p>Paket Langganan</p>
+                    </a>
+                </li>
 
                 @if (auth()->user()?->isStaff())
                     <li class="nav-item">
@@ -132,6 +138,12 @@
                         <p>Lacak Cucian</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ route('estimasi.index') }}" class="nav-link {{ request()->routeIs('estimasi.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-calculator" aria-hidden="true"></i>
+                        <p>Kalkulator Harga</p>
+                    </a>
+                </li>
 
                 @if (auth()->user()?->isAdmin())
                     <li class="nav-header">SISTEM</li>
@@ -139,6 +151,12 @@
                         <a href="{{ route('performa.index') }}" class="nav-link {{ request()->routeIs('performa.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-graph-up-arrow" aria-hidden="true"></i>
                             <p>Performa Outlet</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('pengeluaran.index') }}" class="nav-link {{ request()->routeIs('pengeluaran.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-wallet2" aria-hidden="true"></i>
+                            <p>Pengeluaran & Laba</p>
                         </a>
                     </li>
                     <li class="nav-item">

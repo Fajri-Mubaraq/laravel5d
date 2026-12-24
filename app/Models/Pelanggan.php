@@ -36,6 +36,11 @@ class Pelanggan extends Model
         return $this->hasMany(Transaksi::class);
     }
 
+    public function langganans(): HasMany
+    {
+        return $this->hasMany(LanggananPelanggan::class);
+    }
+
     public function pembayarans(): HasManyThrough
     {
         return $this->hasManyThrough(Pembayaran::class, Transaksi::class);

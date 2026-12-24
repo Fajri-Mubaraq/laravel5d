@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AktivitasLog;
 use App\Models\BahanBaku;
 use App\Models\Pembayaran;
+use App\Models\Pengeluaran;
 use App\Models\Transaksi;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -112,6 +113,34 @@ class ExportController extends Controller
                 $log->aksi,
                 $log->referensi,
                 $log->ringkasan,
+            ])->all()
+        );
+    }
+
+    public function pengeluaranCsv(Request $request): StreamedResponse
+    {
+        $dari = $request->query('dari', now()->startOfMonth()->toDateString());
+        $sampai = $request->query('sampai', now()->toDateString());
+        $kategori = $request->query('kategori');
+
+        $rows = Pengeluaran::with('user')
+            ->whereDate('tanggal', '>=', $dari)
+            ->whereDate('tanggal', '<=', $sampai)
+            ->when($kategori, fn ($q) => $q->where('kategori', $kategori))
+            ->orderBy('tanggal')
+            ->get();
+
+        return $this->streamCsv(
+            'pengeluaran-laundryku-' . now()->format('Ymd') . '.csv',
+            ['Tanggal', 'Kategori', 'Keterangan', 'Metode', 'Nominal', 'Petugas', 'Catatan'],
+            $rows->map(fn (Pengeluaran $p) => [
+                $p->tanggal->format('Y-m-d'),
+                $p->kategori,
+                $p->keterangan,
+                $p->metode,
+                (float) $p->nominal,
+                $p->user?->name ?? 'Sistem',
+                $p->catatan ?? '',
             ])->all()
         );
     }

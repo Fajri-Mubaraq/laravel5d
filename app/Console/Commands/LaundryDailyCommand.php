@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\BahanBaku;
 use App\Models\KartuMember;
 use App\Models\Komplain;
+use App\Models\LanggananPelanggan;
 use App\Models\Pengambilan;
 use App\Models\Transaksi;
 use Illuminate\Console\Command;
@@ -40,6 +41,9 @@ class LaundryDailyCommand extends Command
         $slotLewat = Pengambilan::where('status', 'terjadwal')
             ->whereDate('tanggal_slot', '<', $today)
             ->update(['status' => 'lewat_jadwal']);
+        $langgananKedaluwarsa = LanggananPelanggan::where('status', 'aktif')
+            ->whereDate('tanggal_berakhir', '<', $today)
+            ->update(['status' => 'kedaluwarsa']);
 
         $this->info("Cucian terlambat: {$terlambat}");
         $this->info("Siap diambil (>3 hari): {$belumDiambil}");
@@ -47,6 +51,7 @@ class LaundryDailyCommand extends Command
         $this->info("Bahan baku stok menipis: {$stokMenipis}");
         $this->info("Komplain belum selesai: {$komplainTerbuka}");
         $this->info("Slot pengambilan lewat jadwal: {$slotLewat}");
+        $this->info("Langganan kedaluwarsa ditandai: {$langgananKedaluwarsa}");
 
         return Command::SUCCESS;
     }

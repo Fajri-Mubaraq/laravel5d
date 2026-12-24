@@ -12,11 +12,14 @@
                 <span class="fs-2 fw-bold">LaundryKu</span>
             </a>
             <h1 class="h5 text-body-secondary mb-3">Lacak Status Cucian</h1>
-            @auth
-                <a href="{{ route('dashboard') }}" class="btn btn-sm btn-outline-primary">Kembali ke Dashboard</a>
-            @else
-                <a href="{{ route('login') }}" class="btn btn-sm btn-outline-primary">Masuk Akun</a>
-            @endauth
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="{{ route('estimasi.index') }}" class="btn btn-sm btn-outline-secondary">Estimasi Harga</a>
+                @auth
+                    <a href="{{ route('dashboard') }}" class="btn btn-sm btn-outline-primary">Kembali ke Dashboard</a>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-sm btn-outline-primary">Masuk Akun</a>
+                @endauth
+            </div>
         </div>
 
         <div class="card card-outline card-primary shadow-sm mb-4">

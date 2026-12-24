@@ -32,7 +32,7 @@ class AktivitasController extends Controller
             ->withQueryString();
 
         $users = User::orderBy('name')->get(['id', 'name', 'role']);
-        $moduls = ['transaksi', 'pembayaran', 'poin', 'pengambilan', 'shift'];
+        $moduls = ['transaksi', 'pembayaran', 'poin', 'pengambilan', 'shift', 'langganan', 'pengeluaran'];
 
         return view('aktivitas.index', compact('logs', 'users', 'moduls', 'search', 'modul', 'userId', 'tanggal'));
     }
