@@ -2,7 +2,9 @@
 
 namespace App\Console\Commands;
 
+use App\Models\BahanBaku;
 use App\Models\KartuMember;
+use App\Models\Komplain;
 use App\Models\Transaksi;
 use Illuminate\Console\Command;
 
@@ -10,7 +12,7 @@ class LaundryDailyCommand extends Command
 {
     protected $signature = 'laundry:daily';
 
-    protected $description = 'Periksa cucian terlambat, pengingat pengambilan, dan masa berlaku kartu member.';
+    protected $description = 'Periksa cucian terlambat, pengingat pengambilan, kartu member, stok menipis, dan komplain.';
 
     public function handle(): int
     {
@@ -32,9 +34,14 @@ class LaundryDailyCommand extends Command
                 'diskon_persen' => 0,
             ]);
 
+        $stokMenipis = BahanBaku::whereColumn('stok', '<=', 'stok_minimum')->count();
+        $komplainTerbuka = Komplain::whereIn('status', ['terbuka', 'diproses'])->count();
+
         $this->info("Cucian terlambat: {$terlambat}");
         $this->info("Siap diambil (>3 hari): {$belumDiambil}");
         $this->info("Kartu member kedaluwarsa diturunkan ke reguler: {$expiredMembers}");
+        $this->info("Bahan baku stok menipis: {$stokMenipis}");
+        $this->info("Komplain belum selesai: {$komplainTerbuka}");
 
         return Command::SUCCESS;
     }

@@ -1,6 +1,6 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>@yield('title', 'Dashboard') — LaundryKu</title>
+    <title>@yield('title', 'Dashboard') | LaundryKu</title>
 
     <script>
         (() => {

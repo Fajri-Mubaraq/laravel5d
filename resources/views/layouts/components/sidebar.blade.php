@@ -44,6 +44,18 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a href="{{ route('mesin.index') }}" class="nav-link {{ request()->routeIs('mesin.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-cpu" aria-hidden="true"></i>
+                            <p>Mesin & Siklus</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('shift.index') }}" class="nav-link {{ request()->routeIs('shift.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-clock-history" aria-hidden="true"></i>
+                            <p>Shift Kasir</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a href="{{ route('jadwal.index') }}" class="nav-link {{ request()->routeIs('jadwal.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-calendar-week"></i>
                             <p>Jadwal Harian</p>
@@ -111,6 +123,12 @@
 
                 @if (auth()->user()?->isAdmin())
                     <li class="nav-header">SISTEM</li>
+                    <li class="nav-item">
+                        <a href="{{ route('performa.index') }}" class="nav-link {{ request()->routeIs('performa.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-graph-up-arrow" aria-hidden="true"></i>
+                            <p>Performa Outlet</p>
+                        </a>
+                    </li>
                     <li class="nav-item">
                         <a href="{{ route('promo.index') }}" class="nav-link {{ request()->routeIs('promo.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-ticket-perforated" aria-hidden="true"></i>

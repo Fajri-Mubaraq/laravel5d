@@ -44,7 +44,7 @@
                             <img src="{{ asset('dist/assets/img/user2-160x160.jpg') }}" class="rounded-circle shadow" alt="Profil" />
                             <p>
                                 {{ auth()->user()->name }}
-                                <small>{{ \App\Support\LaundryFormat::roleLabel(auth()->user()->role) }} — {{ auth()->user()->email }}</small>
+                                <small>{{ \App\Support\LaundryFormat::roleLabel(auth()->user()->role) }} | {{ auth()->user()->email }}</small>
                             </p>
                         </li>
                         <li class="user-footer">

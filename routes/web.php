@@ -3,13 +3,16 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BahanBakuController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\KategoriLayananController;
 use App\Http\Controllers\KomplainController;
 use App\Http\Controllers\LayananController;
+use App\Http\Controllers\MesinController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PengantaranController;
+use App\Http\Controllers\PerformaController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\PewangiController;
 use App\Http\Controllers\PraktikumController;
@@ -17,6 +20,7 @@ use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PromoController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ShiftKasirController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\UserController;
@@ -75,6 +79,17 @@ Route::middleware('auth')->group(function () {
         Route::get('/laporan', [ReportController::class, 'index'])->name('laporan.index');
         Route::get('/laporan/transaksi/pdf', [ReportController::class, 'transaksiPdf'])->name('laporan.transaksi.pdf');
         Route::get('/laporan/pendapatan/pdf', [ReportController::class, 'pendapatanPdf'])->name('laporan.pendapatan.pdf');
+        Route::get('/export/transaksi/csv', [ExportController::class, 'transaksiCsv'])->name('export.transaksi.csv');
+        Route::get('/export/pembayaran/csv', [ExportController::class, 'pembayaranCsv'])->name('export.pembayaran.csv');
+        Route::get('/export/bahan/csv', [ExportController::class, 'bahanBakuCsv'])->name('export.bahan.csv');
+
+        Route::get('/mesin', [MesinController::class, 'index'])->name('mesin.index');
+        Route::post('/mesin/{mesin}/mulai', [MesinController::class, 'mulaiProses'])->name('mesin.mulai')->whereNumber('mesin');
+        Route::post('/mesin/{mesin}/selesai', [MesinController::class, 'selesaiProses'])->name('mesin.selesai')->whereNumber('mesin');
+
+        Route::get('/shift', [ShiftKasirController::class, 'index'])->name('shift.index');
+        Route::post('/shift/buka', [ShiftKasirController::class, 'buka'])->name('shift.buka');
+        Route::patch('/shift/{shift}/tutup', [ShiftKasirController::class, 'tutup'])->name('shift.tutup')->whereNumber('shift');
 
         Route::get('/kategori', [KategoriLayananController::class, 'index'])->name('kategori.index');
         Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.index');
@@ -88,6 +103,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('pewangi', PewangiController::class)->except(['index', 'show']);
         Route::resource('promo', PromoController::class)->except('show');
         Route::resource('bahan', BahanBakuController::class)->except(['index', 'show']);
+        Route::resource('mesin', MesinController::class)->except(['index', 'show']);
+        Route::get('/performa', [PerformaController::class, 'index'])->name('performa.index');
         Route::resource('users', UserController::class)->except('show');
     });
 

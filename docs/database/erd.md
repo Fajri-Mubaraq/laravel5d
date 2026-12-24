@@ -172,3 +172,17 @@ erDiagram
 - **Automatic totals:** `transaksis.subtotal` stores the sum of `detail_transaksis.subtotal` plus any `pewangi.biaya_tambahan`. `transaksis.diskon` is calculated from the active `kartu_members.diskon_persen`, and `total_harga = subtotal - diskon + biaya_antar`.
 - **Price snapshot:** `detail_transaksis.harga_satuan` copies the service price at order time so later catalog price changes do not alter past invoices.
 - **Payment tracking:** Paid total is computed from `pembayarans` with `status_verifikasi = 'terverifikasi'`, allowing partial payments and manual proof verification without storing redundant balance columns.
+
+## 5. Operational Extensions (P07-P08)
+
+Seven additional tables extend the core schema for full outlet operations:
+
+| Table | Purpose | Key Relationships |
+|---|---|---|
+| `promos` | Voucher codes (`persen` or `nominal`) with quota and validity window | `Promo` hasMany `Transaksi` (`promo_id`, `diskon_promo`) |
+| `bahan_bakus` | Detergent, softener, and packaging stock with minimum thresholds | `BahanBaku` hasMany `MutasiBahan` |
+| `mutasi_bahans` | Stock-in and stock-out ledger per supply item | `MutasiBahan` belongsTo `BahanBaku`, `User` |
+| `komplains` | Wash-guarantee claims for completed/picked-up orders | `Komplain` belongsTo `Transaksi`, `User` (`pelapor_id`, `ditangani_oleh`) |
+| `mesins` | Washers, dryers, and steam irons with availability state | `Mesin` hasMany `LogMesin`, hasOne `logAktif` |
+| `log_mesins` | Production cycle log linking a machine, order, and operator | `LogMesin` belongsTo `Mesin`, `Transaksi`, `User` (`operator_id`) |
+| `shift_kasirs` | Cashier shift cash-drawer open/close and variance audit | `ShiftKasir` belongsTo `User` |

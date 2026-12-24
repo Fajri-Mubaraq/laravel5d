@@ -95,6 +95,7 @@ Phase progress (`P01`–`P06`) tracked with jobs, status, and proof links:
 - [P05: Authentication, Access Levels, PDF Reports, and Scheduler](docs/progress/P05-auth-reports-scheduler.md)
 - [P06: Daily Schedule, Public Tracking, and Dashboard Charts](docs/progress/P06-schedule-and-charts.md)
 - [P07: Promos, Supply Inventory, and Wash-Guarantee Claims](docs/progress/P07-promos-inventory-and-claims.md)
+- [P08: Workshop Machines, Cashier Shifts, CSV Exports, and Analytics](docs/progress/P08-machines-shifts-and-exports.md)
 
 ## Project Structure
 
@@ -126,6 +127,7 @@ tests/Feature/         Automated feature tests
 - [x] P05: Authentication, role middleware, PDF reports, and daily scheduler
 - [x] P06: Daily schedule, public tracking, dashboard charts, and WITA timezone
 - [x] P07: Promos/vouchers, supply stock mutations, and wash-guarantee claims
+- [x] P08: Workshop machines, cashier shifts, CSV exports, and outlet analytics
 
 ## Author
 

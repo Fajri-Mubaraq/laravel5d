@@ -43,8 +43,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-footer text-end">
-                        <button type="submit" class="btn btn-danger"><i class="bi bi-file-earmark-pdf me-1"></i>Cetak PDF</button>
+                    <div class="card-footer d-flex justify-content-end gap-2">
+                        <button type="submit" formaction="{{ route('export.transaksi.csv') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>Ekspor CSV
+                        </button>
+                        <button type="submit" class="btn btn-danger"><i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Cetak PDF</button>
                     </div>
                 </form>
             </div>
@@ -66,10 +69,27 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-footer text-end">
-                        <button type="submit" class="btn btn-success"><i class="bi bi-file-earmark-pdf me-1"></i>Cetak PDF</button>
+                    <div class="card-footer d-flex justify-content-end gap-2">
+                        <button type="submit" formaction="{{ route('export.pembayaran.csv') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>Ekspor CSV
+                        </button>
+                        <button type="submit" class="btn btn-success"><i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>Cetak PDF</button>
                     </div>
                 </form>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <h3 class="h6 mb-1 fw-semibold">Ekspor Data Stok Bahan Baku</h3>
+                        <div class="small text-secondary">Unduh seluruh stok detergen, pelembut, dan kemasan dalam format CSV UTF-8.</div>
+                    </div>
+                    <a href="{{ route('export.bahan.csv') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-download me-1" aria-hidden="true"></i>Unduh CSV Bahan Baku
+                    </a>
+                </div>
             </div>
         </div>
     </div>

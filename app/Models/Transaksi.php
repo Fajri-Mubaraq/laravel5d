@@ -79,6 +79,11 @@ class Transaksi extends Model
         return $this->hasMany(Komplain::class);
     }
 
+    public function logMesins(): HasMany
+    {
+        return $this->hasMany(LogMesin::class);
+    }
+
     public function detailTransaksis(): HasMany
     {
         return $this->hasMany(DetailTransaksi::class);

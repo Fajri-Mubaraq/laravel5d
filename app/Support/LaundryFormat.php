@@ -176,4 +176,34 @@ class LaundryFormat
             default => '-',
         };
     }
+
+    public static function jenisMesinLabel(string $jenis): string
+    {
+        return match ($jenis) {
+            'cuci' => 'Mesin Cuci',
+            'pengering' => 'Mesin Pengering',
+            'setrika' => 'Setrika Uap',
+            default => ucfirst($jenis),
+        };
+    }
+
+    public static function statusMesinLabel(string $status): string
+    {
+        return match ($status) {
+            'tersedia' => 'Tersedia',
+            'digunakan' => 'Digunakan',
+            'perawatan' => 'Perawatan',
+            default => ucfirst($status),
+        };
+    }
+
+    public static function statusMesinBadge(string $status): string
+    {
+        return match ($status) {
+            'tersedia' => 'text-bg-success',
+            'digunakan' => 'text-bg-warning',
+            'perawatan' => 'text-bg-danger',
+            default => 'text-bg-secondary',
+        };
+    }
 }
