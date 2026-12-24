@@ -44,6 +44,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
         crossorigin="anonymous" />
     <link rel="stylesheet" href="{{ asset('dist/css/adminlte.css') }}" />
-    <link rel="stylesheet" href="{{ asset('css/laundryku.css') }}" />
+    <link rel="stylesheet" href="{{ asset('css/laundryku.css') }}?v=2" />
     @stack('styles')
 </head>

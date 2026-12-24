@@ -77,7 +77,7 @@
         </div>
 
         <div class="card shadow-sm">
-            <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="card-header d-flex justify-content-between align-items-center gap-2">
                 <h2 class="card-title h6 mb-0 fw-semibold">Pesanan Terbaru Saya</h2>
                 <a href="{{ route('transaksi.index') }}" class="btn btn-sm btn-outline-primary">Semua Pesanan</a>
             </div>
@@ -125,17 +125,17 @@
             <div class="row g-3 mb-3">
                 @if ($stokMenipisCount > 0)
                     <div class="col-12 col-md-6">
-                        <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-0" role="status">
-                            <span><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i><strong>{{ $stokMenipisCount }}</strong> bahan baku berada di bawah stok minimum.</span>
-                            <a href="{{ route('bahan.index', ['menipis' => 1]) }}" class="btn btn-sm btn-warning">Periksa Stok</a>
+                        <div class="alert alert-warning h-100 d-flex flex-wrap flex-sm-nowrap justify-content-between align-items-center gap-2 py-2 px-3 mb-0" role="status">
+                            <span><i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i><strong>{{ $stokMenipisCount }}</strong> bahan baku di bawah stok minimum.</span>
+                            <a href="{{ route('bahan.index', ['menipis' => 1]) }}" class="btn btn-sm btn-warning flex-shrink-0 text-nowrap">Periksa Stok</a>
                         </div>
                     </div>
                 @endif
                 @if ($komplainTerbukaCount > 0)
                     <div class="col-12 col-md-6">
-                        <div class="alert alert-danger d-flex flex-wrap justify-content-between align-items-center gap-2 mb-0" role="status">
+                        <div class="alert alert-danger h-100 d-flex flex-wrap flex-sm-nowrap justify-content-between align-items-center gap-2 py-2 px-3 mb-0" role="status">
                             <span><i class="bi bi-flag me-2" aria-hidden="true"></i><strong>{{ $komplainTerbukaCount }}</strong> klaim garansi menunggu penanganan.</span>
-                            <a href="{{ route('komplain.index', ['status' => 'terbuka']) }}" class="btn btn-sm btn-danger">Tangani</a>
+                            <a href="{{ route('komplain.index', ['status' => 'terbuka']) }}" class="btn btn-sm btn-danger flex-shrink-0 text-nowrap">Tangani</a>
                         </div>
                     </div>
                 @endif
@@ -143,7 +143,7 @@
         @endif
 
         <div class="row g-3 mb-4">
-            <div class="col-6 col-xl-3">
+            <div class="col-6 col-lg-3">
                 <a href="{{ route('pelanggan.index') }}" class="lk-kpi-card">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <span class="small text-body-secondary fw-medium">Total Pelanggan</span>
@@ -153,7 +153,7 @@
                     <span class="small text-body-secondary mt-1">Lihat daftar</span>
                 </a>
             </div>
-            <div class="col-6 col-xl-3">
+            <div class="col-6 col-lg-3">
                 <a href="{{ route('transaksi.index', ['status' => 'dicuci']) }}" class="lk-kpi-card">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <span class="small text-body-secondary fw-medium">Cucian Aktif</span>
@@ -163,7 +163,7 @@
                     <span class="small text-body-secondary mt-1">Dalam antrean proses</span>
                 </a>
             </div>
-            <div class="col-6 col-xl-3">
+            <div class="col-6 col-lg-3">
                 <a href="{{ route('transaksi.index', ['status' => 'selesai']) }}" class="lk-kpi-card">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <span class="small text-body-secondary fw-medium">Siap Diambil</span>
@@ -173,7 +173,7 @@
                     <span class="small text-body-secondary mt-1">Menunggu pengambilan</span>
                 </a>
             </div>
-            <div class="col-6 col-xl-3">
+            <div class="col-6 col-lg-3">
                 <a href="{{ route('laporan.index') }}" class="lk-kpi-card">
                     <div class="d-flex justify-content-between align-items-start mb-2">
                         <span class="small text-body-secondary fw-medium">Pendapatan Bulan Ini</span>
@@ -188,7 +188,7 @@
         <div class="row g-3 mb-4">
             <div class="col-12 col-lg-7">
                 <div class="card shadow-sm h-100">
-                    <div class="card-header d-flex justify-content-between align-items-center">
+                    <div class="card-header d-flex justify-content-between align-items-center gap-2">
                         <h2 class="card-title h6 mb-0 fw-semibold">Grafik Pendapatan 6 Bulan Terakhir</h2>
                         <span class="small text-body-secondary">Terverifikasi</span>
                     </div>
@@ -219,7 +219,7 @@
 
             <div class="col-12 col-lg-5">
                 <div class="card shadow-sm h-100">
-                    <div class="card-header d-flex justify-content-between align-items-center">
+                    <div class="card-header d-flex justify-content-between align-items-center gap-2">
                         <h2 class="card-title h6 mb-0 fw-semibold">Layanan Terlaris (Top 5)</h2>
                         <a href="{{ route('layanan.index') }}" class="small text-decoration-none">Semua layanan</a>
                     </div>
@@ -274,7 +274,7 @@
         <div class="row g-3">
             <div class="col-12 col-lg-7">
                 <div class="card shadow-sm h-100">
-                    <div class="card-header d-flex justify-content-between align-items-center">
+                    <div class="card-header d-flex justify-content-between align-items-center gap-2">
                         <h2 class="card-title h6 mb-0 fw-semibold">Transaksi Terbaru</h2>
                         <a href="{{ route('transaksi.index') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
                     </div>
@@ -313,7 +313,7 @@
 
             <div class="col-12 col-lg-5">
                 <div class="card shadow-sm h-100">
-                    <div class="card-header d-flex justify-content-between align-items-center">
+                    <div class="card-header d-flex justify-content-between align-items-center gap-2">
                         <h2 class="card-title h6 mb-0 fw-semibold">Jadwal Antar-Jemput</h2>
                         <a href="{{ route('jadwal.index') }}" class="btn btn-sm btn-outline-primary">Jadwal Harian</a>
                     </div>
