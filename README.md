@@ -78,6 +78,7 @@ Then open <http://localhost:8000>.
 Phase progress (`P01`–`P06`) tracked with jobs, status, and proof links:
 - [P01: Database Design and Table Relationships](docs/progress/P01-database-design.md)
 - [P02: Migrations, Models, Factories, and Seeders](docs/progress/P02-application.md)
+- [P03: Application UI (AdminLTE 4)](docs/progress/P03-ui-and-features.md)
 
 ## Project Structure
 
@@ -104,7 +105,7 @@ tests/Feature/         Automated feature tests
 
 - [x] P01: Database design and ERD documentation
 - [x] P02: Migrations, models, factories, seeders, and relationship tests
-- [ ] P03: AdminLTE 4 UI, dashboard, list and detail pages
+- [x] P03: AdminLTE 4 UI, dashboard, list and detail pages
 - [ ] P04: Full CRUD, validation, business rules, and payment proof upload
 - [ ] P05: Authentication, role middleware, PDF reports, and daily scheduler
 - [ ] P06: Daily schedule, public tracking, dashboard charts, and WITA timezone
