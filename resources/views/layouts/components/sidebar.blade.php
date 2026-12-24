@@ -32,6 +32,12 @@
 
                 @if (auth()->user()?->isStaff())
                     <li class="nav-item">
+                        <a href="{{ route('jadwal.index') }}" class="nav-link {{ request()->routeIs('jadwal.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-calendar-week"></i>
+                            <p>Jadwal Harian</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a href="{{ route('pengantaran.index') }}" class="nav-link {{ request()->routeIs('pengantaran.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-truck"></i>
                             <p>Antar-Jemput</p>
@@ -83,6 +89,13 @@
                         </a>
                     </li>
                 @endif
+
+                <li class="nav-item">
+                    <a href="{{ route('tracking.index') }}" class="nav-link {{ request()->routeIs('tracking.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-search"></i>
+                        <p>Lacak Cucian</p>
+                    </a>
+                </li>
 
                 @if (auth()->user()?->isAdmin())
                     <li class="nav-header">SISTEM</li>

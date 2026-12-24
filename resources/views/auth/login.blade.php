@@ -46,8 +46,11 @@
                     </div>
                 </form>
 
-                <p class="mb-0 text-center small">
+                <p class="mb-2 text-center small">
                     Belum punya akun pelanggan? <a href="{{ route('register') }}" class="text-decoration-none">Daftar di sini</a>
+                </p>
+                <p class="mb-0 text-center small">
+                    <a href="{{ route('tracking.index') }}" class="text-decoration-none"><i class="bi bi-search me-1"></i>Lacak status cucian tanpa login</a>
                 </p>
             </div>
         </div>

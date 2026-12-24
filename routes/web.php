@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\KategoriLayananController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\PelangganController;
@@ -13,11 +14,13 @@ use App\Http\Controllers\PraktikumController;
 use App\Http\Controllers\ProdiController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : redirect()->route('login'));
+Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking.index');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -54,6 +57,7 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('pengantaran', PengantaranController::class)->except('show');
         Route::patch('/pengantaran/{pengantaran}/status', [PengantaranController::class, 'updateStatus'])->name('pengantaran.status');
+        Route::get('/jadwal', [JadwalController::class, 'index'])->name('jadwal.index');
 
         Route::get('/laporan', [ReportController::class, 'index'])->name('laporan.index');
         Route::get('/laporan/transaksi/pdf', [ReportController::class, 'transaksiPdf'])->name('laporan.transaksi.pdf');

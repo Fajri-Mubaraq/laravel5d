@@ -73,6 +73,18 @@ php artisan serve
 
 Then open <http://localhost:8000>.
 
+## Demo Accounts
+
+All seeded accounts use the password `password`:
+
+| Role | Email | Username |
+|---|---|---|
+| Admin | `admin@laundryku.test` | `admin` |
+| Kasir | `kasir@laundryku.test` | `kasir` |
+| Pelanggan | `budi@laundryku.test` | `budi` |
+
+Public tracking page (no login required): <http://localhost:8000/tracking>
+
 ## Progress
 
 Phase progress (`P01`–`P06`) tracked with jobs, status, and proof links:
@@ -81,6 +93,7 @@ Phase progress (`P01`–`P06`) tracked with jobs, status, and proof links:
 - [P03: Application UI (AdminLTE 4)](docs/progress/P03-ui-and-features.md)
 - [P04: Dashboard and Full CRUD](docs/progress/P04-dashboard-and-crud.md)
 - [P05: Authentication, Access Levels, PDF Reports, and Scheduler](docs/progress/P05-auth-reports-scheduler.md)
+- [P06: Daily Schedule, Public Tracking, and Dashboard Charts](docs/progress/P06-schedule-and-charts.md)
 
 ## Project Structure
 
@@ -110,7 +123,7 @@ tests/Feature/         Automated feature tests
 - [x] P03: AdminLTE 4 UI, dashboard, list and detail pages
 - [x] P04: Full CRUD, validation, business rules, and payment proof upload
 - [x] P05: Authentication, role middleware, PDF reports, and daily scheduler
-- [ ] P06: Daily schedule, public tracking, dashboard charts, and WITA timezone
+- [x] P06: Daily schedule, public tracking, dashboard charts, and WITA timezone
 
 ## Author
 
